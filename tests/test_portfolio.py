@@ -50,15 +50,15 @@ def run_suite():
     with open(css_path, 'r', encoding='utf-8') as f:
         css = f.read()
 
-    check('#0A0809' in css.upper(), "Obsidian noir base background defined (#0A0809)")
-    check('#DFCBB6' in css.upper(), "Champagne display cream defined (#DFCBB6)")
-    check('#9E4452' in css.upper(), "Burgundy editorial accent defined (#9E4452)")
+    check('#FFFCF7' in css.upper(), "Porcelain cream base background defined (#FFFCF7)")
+    check('#C2E0F3' in css.upper(), "Powder sky blue accent defined (#C2E0F3)")
+    check('#382012' in css.upper(), "Deep espresso brown defined (#382012)")
     check(':focus-visible' in css, "Visible keyboard focus states defined (:focus-visible)")
     check('prefers-reduced-motion' in css, "Respects reduced-motion preference query")
     check('.skip-link' in css, "Accessible skip-link styling defined")
     check('progress-bar' not in css and 'skill-bar' not in css, "No proficiency bar / skill meter CSS classes")
-    check(os.path.exists(os.path.join(PORTFOLIO_DIR, 'public/assets/hero-editorial.jpg')), "Editorial hero visual asset exists")
-    check(os.path.exists(os.path.join(PORTFOLIO_DIR, 'public/assets/crimson-bloom.jpg')), "Editorial crimson bloom asset exists")
+    check(os.path.exists(os.path.join(PORTFOLIO_DIR, 'public/assets/about-editorial.jpg')), "Warm editorial About visual asset exists")
+    check('.folder-track' in css and '.folder-spine' in css, "Interactive sliding folder-tab stack CSS defined")
 
     # --- 2. Check Central Data File (src/data/portfolioData.ts) ---
     data_path = os.path.join(PORTFOLIO_DIR, 'src/data/portfolioData.ts')
@@ -159,9 +159,9 @@ def run_suite():
     with open(index_path, 'r', encoding='utf-8') as f:
         html = f.read()
 
-    check('#0A0809' in html, "index.html theme-color matches obsidian noir (#0A0809)")
-    check('Bodoni+Moda' in html, "index.html loads Bodoni Moda editorial display serif")
-    check('Instrument+Serif' in html, "index.html loads Instrument Serif editorial font")
+    check('#FFFCF7' in html, "index.html theme-color matches porcelain cream (#FFFCF7)")
+    check('Inter' in html, "index.html loads Inter display font")
+    check('Outfit' in html, "index.html loads Outfit UI/body font")
     check('Mrs+Saint+Delafield' in html, "index.html loads script signature font")
 
     # --- 5. Check Live URLs and Route Integrity ---
