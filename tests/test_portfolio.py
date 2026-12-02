@@ -50,13 +50,15 @@ def run_suite():
     with open(css_path, 'r', encoding='utf-8') as f:
         css = f.read()
 
-    check('#050607' in css.upper(), "Obsidian base background defined (#050607)")
-    check('#FFFFFF' in css.upper(), "Pure white heading/text defined (#FFFFFF)")
-    check('#2DD4BF' in css.upper(), "Teal/emerald accent defined (#2DD4BF)")
+    check('#0A0809' in css.upper(), "Obsidian noir base background defined (#0A0809)")
+    check('#DFCBB6' in css.upper(), "Champagne display cream defined (#DFCBB6)")
+    check('#9E4452' in css.upper(), "Burgundy editorial accent defined (#9E4452)")
     check(':focus-visible' in css, "Visible keyboard focus states defined (:focus-visible)")
     check('prefers-reduced-motion' in css, "Respects reduced-motion preference query")
     check('.skip-link' in css, "Accessible skip-link styling defined")
     check('progress-bar' not in css and 'skill-bar' not in css, "No proficiency bar / skill meter CSS classes")
+    check(os.path.exists(os.path.join(PORTFOLIO_DIR, 'public/assets/hero-editorial.jpg')), "Editorial hero visual asset exists")
+    check(os.path.exists(os.path.join(PORTFOLIO_DIR, 'public/assets/crimson-bloom.jpg')), "Editorial crimson bloom asset exists")
 
     # --- 2. Check Central Data File (src/data/portfolioData.ts) ---
     data_path = os.path.join(PORTFOLIO_DIR, 'src/data/portfolioData.ts')
@@ -131,13 +133,18 @@ def run_suite():
     check('Architecture & Rationale' not in app_js, "'Architecture & Rationale' button removed")
     check('Game Design & Rationale' not in app_js, "'Game Design & Rationale' button removed")
 
-    # JavaScript Syntax & Compilation verification
+    # JavaScript Syntax & Full Render verification
     check('= ;' not in app_js and '=;' not in app_js, "No broken assignment syntax in app.js")
     import subprocess
-    js_mock = "var window = { location: { hash: '#/' }, addEventListener: function() {}, removeEventListener: function() {}, scrollTo: function() {} }; var document = { getElementById: function() { return null; }, createElement: function() { return { setAttribute: function(){}, appendChild: function(){}, style: {} }; }, createTextNode: function(s) { return { text: s }; }, createDocumentFragment: function() { return { appendChild: function(){} }; } }; var requestAnimationFrame = function(cb) { cb(); };"
-    clean_js = re.sub(r'document\.addEventListener.*', '', app_js)
-    res = subprocess.run(['osascript', '-l', 'JavaScript', '-e', js_mock, '-e', clean_js], capture_output=True, text=True)
-    check(res.returncode == 0, f"app.js parses and executes without JS syntax errors (code {res.returncode}): {res.stderr.strip()}")
+    js_mock = (
+        "function mkEl(t){return {tag:t,children:[],style:{},setAttribute:function(){},appendChild:function(c){this.children.push(c);},addEventListener:function(){}};}"
+        "var rootEl = mkEl('div');"
+        "var window = { location: { hash: '#/' }, addEventListener: function() {}, removeEventListener: function() {}, scrollTo: function() {} };"
+        "var document = { readyState: 'complete', getElementById: function(id) { return id === 'root' ? rootEl : null; }, createElement: mkEl, createElementNS: function(ns, t){ return mkEl(t); }, createTextNode: function(s) { return { text: s }; }, createDocumentFragment: function() { return mkEl('frag'); }, addEventListener: function(){} };"
+        "var requestAnimationFrame = function(cb) { cb(); };"
+    )
+    res = subprocess.run(['osascript', '-l', 'JavaScript', '-e', js_mock, '-e', app_js], capture_output=True, text=True)
+    check(res.returncode == 0, f"app.js parses, mounts, and renders full VDOM without JS errors (code {res.returncode}): {res.stderr.strip()}")
 
     # --- 4. Check HTML ---
     index_path = os.path.join(PORTFOLIO_DIR, 'index.html')
@@ -145,9 +152,10 @@ def run_suite():
     with open(index_path, 'r', encoding='utf-8') as f:
         html = f.read()
 
-    check('#050607' in html, "index.html theme-color matches obsidian (#050607)")
-    check('Geist' in html, "index.html loads Geist font family")
+    check('#0A0809' in html, "index.html theme-color matches obsidian noir (#0A0809)")
+    check('Bodoni+Moda' in html, "index.html loads Bodoni Moda editorial display serif")
     check('Instrument+Serif' in html, "index.html loads Instrument Serif editorial font")
+    check('Mrs+Saint+Delafield' in html, "index.html loads script signature font")
 
     # --- 5. Check Live URLs and Route Integrity ---
     check('https://partnership-lab.vercel.app/#/' in data and 'https://partnership-lab.vercel.app/#/' in app_js, "Partnership Lab points to verified live website")
