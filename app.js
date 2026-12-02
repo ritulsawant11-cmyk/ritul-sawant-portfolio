@@ -192,12 +192,12 @@ const portfolioData = {
       'Financial Services Operations'
     ],
     heroParagraph:
-      'I bring an economics and sports-management background, hands-on customer service experience in corporate pensions at Diligenta, and an analytical focus on how organisations structure strategic partnerships and responsible technology.',
+      "Part economist, part matchmaker. I research markets and partnerships across food, fashion, sports and finance, then work out who belongs together. By day I explain workplace pensions in plain English at Diligenta. The rest of the time I'm mapping the collabs that click.",
     aboutText: [
       'I am an operations and commercial research professional based in Stirling, Scotland. My background bridges an undergraduate degree in economics (quantitative analysis, macro and microeconomic policy) and a master’s in sports management from the University of Stirling (strategic governance, stakeholder coordination, and evidence-based decision-making).',
       'In my current role at Diligenta, I support Defined Contribution workplace pension members in an FCA-regulated environment. I spend my days explaining complex administrative processes in plain English, reviewing member instructions, verifying Letters of Authority (LOA), and working with specialist technical teams to progress customer cases under Consumer Duty standards.',
       'Prior to financial services, I managed store operations at Domino’s—supervising shifts of up to 15 colleagues, resolving front-line customer issues under peak pressure, and reconciling daily cash takings and banking controls.',
-      'Alongside operational delivery, I create independent strategic research in my Partnership Lab, evaluating how financial institutions assess partner fit, design structured pilots, and implement Consumer Duty safeguards. I am looking to apply these analytical and relationship-management skills to early-career roles in strategic partnerships, partner operations, and financial-services operations.'
+      'Alongside operational delivery, I publish independent market and partnership research in my Partnership Lab across food, fashion, sports and finance—exploring how organisations assess partner fit, design structured pilots, and build collaborations that make sense for customers. I am looking to apply these analytical and relationship-management skills to early-career roles in strategic partnerships, partner operations, and financial-services operations.'
     ],
     disclaimer:
       'Personal career portfolio. Independent research and career evidence—not a financial advice service, consultancy, pension scheme provider, or software agency.'
@@ -208,11 +208,11 @@ const portfolioData = {
       index: '01',
       slug: 'partnership-lab',
       title: 'Partnership Lab',
-      subtitle: 'Strategic Research & Commercial Analysis',
+      subtitle: 'Market & Partnership Research',
       category: 'Web Application',
-      tags: ['Research Platform', 'Open Finance', 'Live Website'],
+      tags: ['Food', 'Fashion', 'Sports', 'Finance'],
       summary:
-        'An independent research website exploring strategic partnerships across financial services, technology, and pensions.',
+        'Independent market and partnership research across food, fashion, sports and finance.',
       liveUrl: 'https://partnership-lab.vercel.app/#/',
       displayUrl: 'partnership-lab.vercel.app',
       theme: 'theme-partnership',
@@ -569,17 +569,12 @@ function Hero({ profile, onNavigate }) {
     { className: 'hero-section', id: 'top', 'aria-label': 'Introduction' },
     React.createElement(
       'div',
-      { className: 'hero-masthead-wrap' },
-      React.createElement('h1', { className: 'hero-giant-title' }, 'PORTFOLIO')
-    ),
-    React.createElement(
-      'div',
       { className: 'hero-composition' },
       // Left Editorial Column
       React.createElement(
         'div',
         { className: 'hero-col-left' },
-        React.createElement('p', { className: 'hero-statement' }, profile.headline),
+        React.createElement('h1', { className: 'hero-statement' }, profile.headline),
         React.createElement(
           'div',
           { className: 'hero-pill-row' },

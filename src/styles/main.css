@@ -331,47 +331,24 @@ body::before {
 }
 
 /* ==========================================================================
-   2. Hero Masthead — Giant Cream "PORTFOLIO" + Overlapping Editorial Visual
+   2. Hero Section — Editorial Headline, Focal Visual & Intro Summary
    ========================================================================== */
 .hero-section {
   position: relative;
-  padding: 28px 28px 0;
+  padding: 40px 28px 0;
   overflow: hidden;
   border-bottom: 1px solid var(--border-hairline);
   background: radial-gradient(ellipse 75% 85% at 50% 42%, rgba(92, 16, 32, 0.48) 0%, rgba(36, 8, 15, 0.25) 52%, rgba(10, 8, 9, 0) 82%);
 }
 
-.hero-masthead-wrap {
-  position: relative;
-  text-align: center;
-  padding-top: 4px;
-  z-index: 1;
-}
-
-.hero-giant-title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(4.2rem, 15.8vw, 14.4rem);
-  line-height: 0.84;
-  letter-spacing: -0.02em;
-  color: var(--cream-display);
-  text-transform: uppercase;
-  transform: scaleY(1.16);
-  transform-origin: center top;
-  display: block;
-  user-select: none;
-  text-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
-  margin-bottom: clamp(0.8rem, 2.6vw, 1.8rem);
-}
-
 .hero-composition {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr minmax(260px, 360px) 1fr;
-  align-items: end;
-  gap: 24px;
+  grid-template-columns: 1fr minmax(260px, 350px) 1fr;
+  align-items: stretch;
+  gap: 28px;
   min-height: 360px;
-  margin-top: clamp(-7.4rem, -7.8vw, -2.6rem);
+  margin-top: 0;
   z-index: 2;
 }
 
@@ -380,8 +357,8 @@ body::before {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: flex-end;
-  padding-bottom: 34px;
+  justify-content: center;
+  padding-bottom: 36px;
   gap: 20px;
   position: relative;
   z-index: 3;
@@ -390,12 +367,12 @@ body::before {
 .hero-statement {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: clamp(1rem, 1.6vw, 1.24rem);
-  line-height: 1.45;
+  font-size: clamp(1.18rem, 2vw, 1.55rem);
+  line-height: 1.38;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-primary);
-  max-width: 300px;
+  color: var(--cream-display);
+  max-width: 340px;
 }
 
 .hero-pill-row {
@@ -511,20 +488,20 @@ body::before {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  justify-content: space-between;
-  padding-top: 42px;
-  padding-bottom: 34px;
-  gap: 36px;
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 36px;
+  gap: 28px;
   text-align: right;
   position: relative;
   z-index: 3;
 }
 
 .hero-bio {
-  font-size: 0.84rem;
-  line-height: 1.7;
+  font-size: 0.88rem;
+  line-height: 1.72;
   color: var(--text-secondary);
-  max-width: 280px;
+  max-width: 325px;
 }
 
 .hero-location-lockup {
@@ -1420,8 +1397,8 @@ body::before {
   }
 
   .hero-composition {
-    grid-template-columns: 1fr minmax(220px, 290px) 1fr;
-    margin-top: clamp(-4.2rem, -5vw, -1.8rem);
+    grid-template-columns: 1fr minmax(220px, 280px) 1fr;
+    margin-top: 0;
   }
 
   .split-band {
@@ -1509,24 +1486,19 @@ body::before {
   }
 
   .hero-section {
-    padding: 20px 18px 0;
-  }
-
-  .hero-giant-title {
-    font-size: clamp(3.1rem, 15.5vw, 5.2rem);
-    margin-bottom: 12px;
+    padding: 24px 18px 0;
   }
 
   .hero-composition {
     grid-template-columns: 1fr;
     margin-top: 0;
-    gap: 18px;
+    gap: 20px;
     min-height: auto;
   }
 
   .hero-col-center {
     order: -1;
-    margin-top: -18px;
+    margin-top: 0;
   }
 
   .hero-focal-frame {
@@ -1534,7 +1506,7 @@ body::before {
   }
 
   .hero-col-left {
-    padding-bottom: 12px;
+    padding-bottom: 8px;
     align-items: flex-start;
   }
 
@@ -1544,6 +1516,10 @@ body::before {
     padding-top: 0;
     padding-bottom: 28px;
     gap: 20px;
+  }
+
+  .hero-bio {
+    max-width: 100%;
   }
 
   .hero-location-text {

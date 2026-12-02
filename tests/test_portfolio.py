@@ -124,6 +124,13 @@ def run_suite():
     check('Spotify × Uber' not in data and 'Spotify × Uber' not in app_js, "Spotify × Uber removed from portfolio cards")
     check('// FEATURED CASE STUDY' not in app_js, "Featured Case Study section removed from Hero")
 
+    # Hero, Summary, About & Partnership Lab copy checks
+    check('hero-giant-title' not in app_js and "'PORTFOLIO'" not in app_js, "Giant 'PORTFOLIO' hero label removed")
+    check("Part economist, part matchmaker." in app_js and "Part economist, part matchmaker." in data, "Updated warm summary paragraph present")
+    check("food, fashion, sports and finance" in app_js and "food, fashion, sports and finance" in data, "About & Partnership Lab mention food, fashion, sports and finance")
+    check("Independent market and partnership research across food, fashion, sports and finance." in app_js, "Partnership Lab card description updated")
+    check("tags: ['Food', 'Fashion', 'Sports', 'Finance']" in app_js, "Partnership Lab card has FOOD, FASHION, SPORTS, FINANCE tags")
+
     # Buttons & Text checks: Single 'Visit Website ↗', no rationale/case study buttons
     check('Websites & Interactive Projects' in app_js, "Work section heading renamed to 'Websites & Interactive Projects'")
     check('A selection of websites and interactive tools I have created' in app_js, "Specified introduction paragraph present")
