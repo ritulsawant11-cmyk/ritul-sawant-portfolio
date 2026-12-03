@@ -161,7 +161,8 @@ function renderVNode(vnode) {
 const portfolioData = {
   profile: {
     name: 'Ritul Sawant',
-    headline: 'Economics, partnerships, and practical analysis.',
+    headline: 'Market nerd. Partnership matchmaker. Client whisperer.',
+    subtitle: 'Market research, partnerships & client relations.',
     location: 'Stirling, Scotland, United Kingdom',
     shortLocation: 'Stirling, Scotland',
     email: 'ritul.sawant11@gmail.com',
@@ -172,9 +173,9 @@ const portfolioData = {
     targetRoles: [
       'Strategic Partnerships Associate',
       'Partnerships Coordinator',
-      'Partner Operations',
-      'Pensions Administration',
-      'Financial Services Operations'
+      'Client Relations',
+      'Market Research',
+      'Partner Operations'
     ],
     heroParagraph:
       "Part economist, part matchmaker. I research markets and partnerships across food, fashion, sports and finance, then work out who belongs together. By day I explain workplace pensions in plain English at Diligenta. The rest of the time I'm mapping the collabs that click.",
@@ -419,8 +420,20 @@ function Hero({ profile, onNavigate }) {
         React.createElement(
           'div',
           { className: 'hero-subline-col' },
-          React.createElement('h1', { className: 'hero-positioning' }, profile.headline),
-          React.createElement('p', { className: 'hero-meta-note' }, 'Based in Stirling, Scotland · Diligenta Pensions Operations & Independent Market Research')
+          React.createElement(
+            'h1',
+            { className: 'hero-positioning', 'aria-label': profile.headline },
+            React.createElement('span', { className: 'tagline-phrase tagline-phrase-1' }, 'Market nerd.'),
+            React.createElement(
+              'span',
+              { className: 'tagline-phrase tagline-phrase-2' },
+              'Partnership ',
+              React.createElement('mark', { className: 'tagline-highlight' }, 'matchmaker'),
+              '.'
+            ),
+            React.createElement('span', { className: 'tagline-phrase tagline-phrase-3' }, 'Client whisperer.')
+          ),
+          React.createElement('p', { className: 'hero-meta-note' }, profile.subtitle)
         ),
         React.createElement(
           'div',

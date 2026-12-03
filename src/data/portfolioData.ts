@@ -92,8 +92,8 @@ export interface PortfolioData {
 export const portfolioData: PortfolioData = {
   profile: {
     name: 'Ritul Sawant',
-    title: 'Financial Services Operations · Strategic Partnerships · Commercial Research',
-    headline: 'Economics, partnerships, and practical analysis.',
+    title: 'Market Research · Partnerships · Client Relations',
+    headline: 'Market nerd. Partnership matchmaker. Client whisperer.',
     location: 'Stirling, Scotland, United Kingdom',
     email: 'ritul.sawant11@gmail.com',
     linkedInUrl: 'https://www.linkedin.com/in/ritulsawant',
@@ -101,9 +101,9 @@ export const portfolioData: PortfolioData = {
     targetRoles: [
       'Strategic Partnerships Associate',
       'Partnerships Coordinator',
-      'Partner Operations',
-      'Pensions Administration',
-      'Financial Services Operations'
+      'Client Relations',
+      'Market Research',
+      'Partner Operations'
     ],
     heroParagraph:
       "Part economist, part matchmaker. I research markets and partnerships across food, fashion, sports and finance, then work out who belongs together. By day I explain workplace pensions in plain English at Diligenta. The rest of the time I'm mapping the collabs that click.",

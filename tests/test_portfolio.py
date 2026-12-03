@@ -68,7 +68,7 @@ def run_suite():
 
     # Profile & Contact
     check('Ritul Sawant' in data, "Profile includes name 'Ritul Sawant'")
-    check('Economics, partnerships, and practical analysis.' in data, "Positioning headline matches specification")
+    check('Market nerd. Partnership matchmaker. Client whisperer.' in data, "Positioning headline matches specification")
     check('ritul.sawant11@gmail.com' in data, "Verified email present")
     check('https://www.linkedin.com/in/ritulsawant' in data, "Verified LinkedIn present")
     check('Stirling, Scotland' in data, "Location specified as Stirling, Scotland")
@@ -126,6 +126,9 @@ def run_suite():
 
     # Hero, Summary, About & Partnership Lab copy checks
     check('hero-giant-title' not in app_js and "'PORTFOLIO'" not in app_js, "Giant 'PORTFOLIO' hero label removed")
+    check("Market nerd. Partnership matchmaker. Client whisperer." in app_js, "Updated hero tagline present in app.js")
+    check("Market research, partnerships & client relations." in app_js, "Plain hero subtitle present in app.js")
+    check("'Client Relations'" in app_js and "'Market Research'" in app_js, "Role chips lead with partnerships, client relations, and market research")
     check("Part economist, part matchmaker." in app_js and "Part economist, part matchmaker." in data, "Updated warm summary paragraph present")
     check("food, fashion, sports and finance" in app_js and "food, fashion, sports and finance" in data, "About & Partnership Lab mention food, fashion, sports and finance")
     check("Independent market and partnership research across food, fashion, sports and finance." in app_js, "Partnership Lab card description updated")
@@ -160,6 +163,8 @@ def run_suite():
         html = f.read()
 
     check('#FFFCF7' in html, "index.html theme-color matches porcelain cream (#FFFCF7)")
+    check('Ritul Sawant — Market Research, Partnerships &amp; Client Relations' in html, "index.html <title> matches specification")
+    check('Market research, partnership mapping and client relations across food, fashion, sports and finance. Based in Stirling, Scotland.' in html, "index.html meta description matches specification")
     check('Inter' in html, "index.html loads Inter display font")
     check('Outfit' in html, "index.html loads Outfit UI/body font")
     check('Mrs+Saint+Delafield' in html, "index.html loads script signature font")
