@@ -50,9 +50,9 @@ def run_suite():
     with open(css_path, 'r', encoding='utf-8') as f:
         css = f.read()
 
-    check('#FFFCF7' in css.upper(), "Porcelain cream base background defined (#FFFCF7)")
-    check('#C2E0F3' in css.upper(), "Powder sky blue accent defined (#C2E0F3)")
-    check('#382012' in css.upper(), "Deep espresso brown defined (#382012)")
+    check('#FBF1C7' in css.upper(), "Butter yellow base background defined (#FBF1C7)")
+    check('#A8D4F5' in css.upper(), "Baby blue accent defined (#A8D4F5)")
+    check('#4E1322' in css.upper(), "Deep burgundy defined (#4E1322)")
     check(':focus-visible' in css, "Visible keyboard focus states defined (:focus-visible)")
     check('prefers-reduced-motion' in css, "Respects reduced-motion preference query")
     check('.skip-link' in css, "Accessible skip-link styling defined")
@@ -162,7 +162,7 @@ def run_suite():
     with open(index_path, 'r', encoding='utf-8') as f:
         html = f.read()
 
-    check('#FFFCF7' in html, "index.html theme-color matches porcelain cream (#FFFCF7)")
+    check('#FBF1C7' in html, "index.html theme-color matches butter yellow (#FBF1C7)")
     check('Ritul Sawant — Market Research, Partnerships &amp; Client Relations' in html, "index.html <title> matches specification")
     check('Market research, partnership mapping and client relations across food, fashion, sports and finance. Based in Stirling, Scotland.' in html, "index.html meta description matches specification")
     check('Inter' in html, "index.html loads Inter display font")

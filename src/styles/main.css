@@ -1,21 +1,21 @@
 /* ==========================================================================
-   Ritul Sawant Portfolio — Editorial Cream, Espresso & Sky Blue Design System
+   Ritul Sawant Portfolio — Butter Yellow, Baby Blue & Burgundy Design System
    Inspired by modern editorial slide-deck & interactive folder-tab aesthetics
-   Palette: Porcelain Cream (#FFFCF7), Powder Sky Blue (#C2E0F3),
-            Deep Espresso Brown (#382012), Pure White (#FFFFFF)
+   Palette: Butter Yellow (#FBF1C7), Baby Blue (#A8D4F5),
+            Deep Burgundy (#4E1322), Warm Butter-White (#FEFBF0)
    Typography: Inter (800/900 Display), Outfit (UI & Headlines),
                Mrs Saint Delafield (Handwritten Script Signature)
    ========================================================================== */
 
 :root {
-  --cream: #FFFCF7;
-  --blue: #C2E0F3;
-  --blue-soft: #E4F1FA;
-  --blue-deep: #9BC7E3;
-  --brown: #382012;
-  --brown-soft: #5A3B28;
-  --brown-muted: rgba(56, 32, 18, 0.68);
-  --white: #FFFFFF;
+  --cream: #FBF1C7;
+  --blue: #A8D4F5;
+  --blue-soft: #DCEEFB;
+  --blue-deep: #85BCEB;
+  --brown: #4E1322;
+  --brown-soft: #6C2134;
+  --brown-muted: rgba(78, 19, 34, 0.72);
+  --white: #FEFBF0;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -131,10 +131,10 @@ body {
   top: 0;
   z-index: 100;
   height: var(--header-height);
-  background: rgba(255, 252, 247, 0.9);
+  background: rgba(251, 241, 199, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(56, 32, 18, 0.08);
+  border-bottom: 1px solid rgba(78, 19, 34, 0.1);
   display: flex;
   align-items: center;
 }
@@ -194,7 +194,7 @@ body {
 
 .nav-item-link:hover {
   color: var(--brown);
-  background: rgba(194, 224, 243, 0.45);
+  background: rgba(168, 212, 245, 0.5);
 }
 
 .header-actions {
@@ -263,14 +263,14 @@ body {
   font-weight: 600;
   padding: 11px 22px;
   border-radius: 999px;
-  border: 1.5px solid rgba(56, 32, 18, 0.25);
+  border: 1.5px solid rgba(78, 19, 34, 0.28);
   transition: all 240ms var(--ease);
   white-space: nowrap;
 }
 
 .btn-pill-outline:hover {
   border-color: var(--brown);
-  background: rgba(194, 224, 243, 0.35);
+  background: rgba(168, 212, 245, 0.42);
 }
 
 .mobile-toggle {
@@ -293,10 +293,10 @@ body {
   left: 0;
   right: 0;
   background: var(--cream);
-  border-bottom: 1px solid rgba(56, 32, 18, 0.12);
+  border-bottom: 1px solid rgba(78, 19, 34, 0.14);
   padding: 16px 24px 24px;
   z-index: 99;
-  box-shadow: 0 20px 40px rgba(56, 32, 18, 0.12);
+  box-shadow: 0 20px 40px rgba(78, 19, 34, 0.14);
 }
 
 .mobile-drawer.open {
@@ -605,7 +605,7 @@ body {
   max-width: 520px;
 }
 
-/* Signature Sky-Blue Rounded Folder Track */
+/* Signature Baby-Blue Rounded Folder Track */
 .folder-track {
   position: relative;
   width: 100%;
@@ -615,7 +615,7 @@ body {
   overflow: hidden;
   display: flex;
   padding-right: 22px;
-  box-shadow: 0 22px 54px rgba(56, 32, 18, 0.08);
+  box-shadow: 0 22px 54px rgba(78, 19, 34, 0.1);
 }
 
 .folder-item {
@@ -625,14 +625,14 @@ body {
   display: flex;
   cursor: pointer;
   overflow: hidden;
-  filter: drop-shadow(-8px 0 14px rgba(56, 32, 18, 0.1));
+  filter: drop-shadow(-8px 0 14px rgba(78, 19, 34, 0.11));
   transition: flex-grow 680ms var(--ease), flex-basis 680ms var(--ease), filter 500ms var(--ease);
   will-change: flex-basis, flex-grow;
 }
 
 .folder-item.on {
   flex: 1 1 560px;
-  filter: drop-shadow(0 20px 36px rgba(56, 32, 18, 0.22));
+  filter: drop-shadow(0 20px 36px rgba(78, 19, 34, 0.22));
   z-index: 5;
 }
 
@@ -650,7 +650,7 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 36px 0 32px;
-  border-left: 1px solid rgba(56, 32, 18, 0.08);
+  border-left: 1px solid rgba(78, 19, 34, 0.1);
 }
 
 /* Iconic protruding upper index tab */
@@ -733,17 +733,17 @@ body {
 }
 
 .folder-media.theme-partnership {
-  background: linear-gradient(145deg, #382012 0%, #56321D 62%, #2B180E 100%);
+  background: linear-gradient(145deg, #4E1322 0%, #6D1D31 62%, #3A0D18 100%);
   color: var(--cream);
 }
 
 .folder-media.theme-steps {
-  background: linear-gradient(145deg, #E8F3FB 0%, #D4E9F7 55%, #FFFCF7 100%);
+  background: linear-gradient(145deg, #DDF0FC 0%, #C6E4F9 55%, #FBF1C7 100%);
   color: var(--brown);
 }
 
 .folder-media.theme-quest {
-  background: linear-gradient(145deg, #F6EFE6 0%, #E7F2FA 58%, #CFE6F5 100%);
+  background: linear-gradient(145deg, #FBF1C7 0%, #E4F2FC 58%, #BBDDF6 100%);
   color: var(--brown);
 }
 
@@ -760,13 +760,13 @@ body {
   justify-content: space-between;
   padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(255, 252, 247, 0.14);
+  background: rgba(251, 241, 199, 0.22);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(56, 32, 18, 0.1);
+  border: 1px solid rgba(78, 19, 34, 0.12);
 }
 
 .theme-partnership .folder-browser-bar {
-  border-color: rgba(255, 252, 247, 0.16);
+  border-color: rgba(251, 241, 199, 0.2);
 }
 
 .browser-dots {
@@ -810,18 +810,18 @@ body {
   text-transform: uppercase;
   padding: 6px 13px;
   border-radius: 999px;
-  background: rgba(194, 224, 243, 0.22);
+  background: rgba(168, 212, 245, 0.26);
   border: 1px solid currentColor;
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
-/* Floating Cream Info Card at bottom of folder (Matches Julia's .info card) */
+/* Floating Butter-Yellow Info Card at bottom of folder */
 .folder-info-card {
   background: var(--cream);
   color: var(--brown);
   border-radius: 28px;
   padding: 22px 24px;
-  box-shadow: 0 12px 30px rgba(56, 32, 18, 0.16);
+  box-shadow: 0 12px 30px rgba(78, 19, 34, 0.16);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -967,7 +967,7 @@ body {
 .exp-about-stack p {
   font-size: 0.96rem;
   line-height: 1.62;
-  color: rgba(255, 252, 247, 0.84);
+  color: rgba(251, 241, 199, 0.88);
 }
 
 .exp-left-actions {
@@ -1008,7 +1008,7 @@ body {
 
 .pcard:hover {
   transform: translateY(-3px);
-  background: #CEE7F7;
+  background: #BDE0FA;
 }
 
 .pcard-kicker {
@@ -1125,7 +1125,7 @@ body {
 }
 
 .contact-footer-bar {
-  border-top: 1px solid rgba(56, 32, 18, 0.1);
+  border-top: 1px solid rgba(78, 19, 34, 0.12);
   padding-top: 24px;
   display: flex;
   align-items: center;
@@ -1224,7 +1224,7 @@ body {
     height: auto;
     flex-direction: column;
     filter: none;
-    border-bottom: 1px solid rgba(56, 32, 18, 0.1);
+    border-bottom: 1px solid rgba(78, 19, 34, 0.12);
   }
 
   .folder-item:last-child {

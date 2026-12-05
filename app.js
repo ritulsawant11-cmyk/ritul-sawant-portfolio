@@ -169,7 +169,7 @@ const portfolioData = {
     linkedInUrl: 'https://www.linkedin.com/in/ritulsawant',
     cvUrl: '/ritul-sawant-cv.pdf',
     // Swap aboutVisualUrl with your own portrait photo anytime (e.g. 'public/assets/portrait.jpg')
-    aboutVisualUrl: 'public/assets/about-editorial.jpg',
+    aboutVisualUrl: 'public/assets/about-editorial.jpg?v=13',
     targetRoles: [
       'Strategic Partnerships Associate',
       'Partnerships Coordinator',
@@ -514,7 +514,7 @@ function AboutSlide({ profile }) {
           { className: 'about-photo-frame' },
           React.createElement('img', {
             src: profile.aboutVisualUrl,
-            alt: 'Minimalist warm cream, espresso and sky-blue editorial desk still life'
+            alt: 'Minimalist butter yellow, baby blue and burgundy editorial desk still life'
           })
         )
       )
