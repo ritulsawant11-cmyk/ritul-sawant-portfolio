@@ -113,10 +113,10 @@ def run_suite():
     with open(app_js_path, 'r', encoding='utf-8') as f:
         app_js = f.read()
 
-    # Projects: Exactly 3 Websites / Web Applications
+    # Projects: Partnership Lab & PensionSteps (PensionQuest removed)
     check('Partnership Lab' in data and 'Partnership Lab' in app_js, "Project: Partnership Lab website present")
     check('PensionSteps' in data and 'PensionSteps' in app_js, "Project: PensionSteps present")
-    check('PensionQuest' in data and 'PensionQuest' in app_js, "Project: PensionQuest present")
+    check('PensionQuest' not in data and 'PensionQuest' not in app_js, "Project: PensionQuest removed from portfolio")
 
     # Negative checks: Old individual case studies are removed from portfolio
     check('Standard Life × Moneyhub' not in data and 'Standard Life × Moneyhub' not in app_js, "Standard Life × Moneyhub removed from portfolio cards")
@@ -177,10 +177,6 @@ def run_suite():
     check('https://ritul-sawant-portfolio.vercel.app/pension-steps/' in data and 'https://ritul-sawant-portfolio.vercel.app/pension-steps/' in app_js, "PensionSteps points to verified live application")
     check(os.path.exists(os.path.join(PORTFOLIO_DIR, 'pension-steps', 'index.html')), "PensionSteps index.html exists for live tool serving")
     check(os.path.exists(os.path.join(PORTFOLIO_DIR, 'pension-steps', 'app.js')), "PensionSteps app.js interactive engine exists")
-
-    check('https://ritul-sawant-portfolio.vercel.app/pension-quest/' in data and 'https://ritul-sawant-portfolio.vercel.app/pension-quest/' in app_js, "PensionQuest points to verified live web game")
-    check(os.path.exists(os.path.join(PORTFOLIO_DIR, 'pension-quest', 'index.html')), "PensionQuest index.html exists for live game serving")
-    check(os.path.exists(os.path.join(PORTFOLIO_DIR, 'pension-quest', 'app.js')), "PensionQuest app.js interactive game engine exists")
 
     print("\n----------------------------------------------------------")
     print(f"Results: {len(passes)} PASSED, {len(failures)} FAILED")

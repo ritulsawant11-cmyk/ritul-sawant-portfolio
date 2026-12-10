@@ -219,21 +219,6 @@ const portfolioData = {
       liveUrl: 'https://ritul-sawant-portfolio.vercel.app/pension-steps/',
       displayUrl: '/pension-steps',
       theme: 'theme-steps',
-    },
-    {
-      index: '03',
-      slug: 'pension-quest',
-      title: 'PensionQuest',
-      subtitle: 'Interactive Educational Game',
-      category: 'Web Game',
-      tags: ['Education', 'Web Game', 'Workplace Pensions'],
-      previewHeadline: 'Follow everyday workplace pension decisions through story.',
-      previewChips: ['Story Choices', 'Zero Timers', 'Free Retries'],
-      summary:
-        'A story-based educational web game exploring everyday workplace pension decisions.',
-      liveUrl: 'https://ritul-sawant-portfolio.vercel.app/pension-quest/',
-      displayUrl: '/pension-quest',
-      theme: 'theme-quest',
     }
   ],
 
