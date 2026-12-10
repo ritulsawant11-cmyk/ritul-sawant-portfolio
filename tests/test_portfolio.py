@@ -50,15 +50,15 @@ def run_suite():
     with open(css_path, 'r', encoding='utf-8') as f:
         css = f.read()
 
-    check('#FBF1C7' in css.upper(), "Butter yellow base background defined (#FBF1C7)")
-    check('#A8D4F5' in css.upper(), "Baby blue accent defined (#A8D4F5)")
-    check('#4E1322' in css.upper(), "Deep burgundy defined (#4E1322)")
+    check('#F6F1EA' in css.upper(), "Warm newsprint paper background defined (#F6F1EA)")
+    check('#111111' in css.upper(), "Near-black editorial ink defined (#111111)")
+    check('#C8102E' in css.upper(), "Bold Swiss red editorial accent defined (#C8102E)")
     check(':focus-visible' in css, "Visible keyboard focus states defined (:focus-visible)")
     check('prefers-reduced-motion' in css, "Respects reduced-motion preference query")
     check('.skip-link' in css, "Accessible skip-link styling defined")
     check('progress-bar' not in css and 'skill-bar' not in css, "No proficiency bar / skill meter CSS classes")
-    check(os.path.exists(os.path.join(PORTFOLIO_DIR, 'public/assets/about-editorial.jpg')), "Warm editorial About visual asset exists")
-    check('.folder-track' in css and '.folder-spine' in css, "Interactive sliding folder-tab stack CSS defined")
+    check(os.path.exists(os.path.join(PORTFOLIO_DIR, 'public/assets/editorial-cover-bw.jpg')), "Monochrome editorial cover asset exists")
+    check('border-radius: 0' in css and 'box-shadow: none' in css, "Print-editorial sharp corners and zero shadows enforced")
 
     # --- 2. Check Central Data File (src/data/portfolioData.ts) ---
     data_path = os.path.join(PORTFOLIO_DIR, 'src/data/portfolioData.ts')
@@ -162,12 +162,12 @@ def run_suite():
     with open(index_path, 'r', encoding='utf-8') as f:
         html = f.read()
 
-    check('#FBF1C7' in html, "index.html theme-color matches butter yellow (#FBF1C7)")
+    check('#F6F1EA' in html, "index.html theme-color matches warm paper (#F6F1EA)")
     check('Ritul Sawant — Market Research, Partnerships &amp; Client Relations' in html, "index.html <title> matches specification")
     check('Market research, partnership mapping and client relations across food, fashion, sports and finance. Based in Stirling, Scotland.' in html, "index.html meta description matches specification")
-    check('Inter' in html, "index.html loads Inter display font")
-    check('Outfit' in html, "index.html loads Outfit UI/body font")
-    check('Mrs+Saint+Delafield' in html, "index.html loads script signature font")
+    check('Inter+Tight' in html, "index.html loads Inter Tight heavy grotesque display font")
+    check('Newsreader' in html, "index.html loads Newsreader editorial serif font")
+    check('Inter:wght' in html, "index.html loads Inter UI label font")
 
     # --- 5. Check Live URLs and Route Integrity ---
     check('https://partnership-lab.vercel.app/#/' in data and 'https://partnership-lab.vercel.app/#/' in app_js, "Partnership Lab points to verified live website")
