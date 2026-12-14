@@ -1,6 +1,6 @@
 /**
  * Ritul Sawant — Personal Portfolio
- * Print-Style Editorial Magazine Edition — Standalone Client Application
+ * Espresso Brown, Butter Yellow & Persimmon Orange Edition
  */
 
 // --- 1. Minimal React-Compatible Runtime (with SVG namespace support) ---
@@ -167,12 +167,9 @@ const portfolioData = {
     shortLocation: 'Stirling, Scotland',
     email: 'ritul.sawant11@gmail.com',
     linkedInUrl: 'https://www.linkedin.com/in/ritulsawant',
-    linkedInLabel: 'linkedin.com/in/ritulsawant',
     cvUrl: '/ritul-sawant-cv.pdf',
-    // Swap heroVisualUrl with your own portrait photo anytime (e.g. 'public/assets/portrait.jpg')
-    heroVisualUrl: 'public/assets/editorial-cover-bw.jpg',
-    aboutVisualUrl:
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85',
+    // Swap aboutVisualUrl with your own portrait photo anytime (e.g. 'public/assets/portrait.jpg')
+    aboutVisualUrl: 'public/assets/about-editorial.jpg?v=16',
     targetRoles: [
       'Strategic Partnerships Associate',
       'Partnerships Coordinator',
@@ -182,12 +179,6 @@ const portfolioData = {
     ],
     heroParagraph:
       "Part economist, part matchmaker. I research markets and partnerships across food, fashion, sports and finance, then work out who belongs together. By day I explain workplace pensions in plain English at Diligenta. The rest of the time I'm mapping the collabs that click.",
-    aboutText: [
-      'My background bridges an undergraduate BA (Hons) in Economics from Parvatibai Chowgule College (quantitative analysis, macro and microeconomic policy) and an MSc in Sports Management from the University of Stirling (strategic governance, stakeholder coordination, and evidence-based decision-making).',
-      'At Diligenta, I support Defined Contribution workplace pension and AVC members in an FCA-regulated environment—explaining complex processes in plain English, verifying Letters of Authority (LOA), and progressing technical cases under Consumer Duty.',
-      'Previously, as Store Manager at Domino’s, I supervised shifts of up to 15 colleagues under peak pressure and reconciled roughly £5,000 in daily cash takings and banking controls.',
-      'Outside work, I publish independent market and partnership research in my Partnership Lab across food, fashion, sports and finance—exploring partner fit, structured pilots, and collaborations that genuinely work for customers.'
-    ],
     disclaimer:
       'Personal career portfolio. Independent research and career evidence—not a financial advice service, consultancy, pension scheme provider, or software agency.'
   },
@@ -197,120 +188,139 @@ const portfolioData = {
       index: '01',
       slug: 'partnership-lab',
       title: 'Partnership Lab',
-      subtitle: 'Market & Partnership Research',
       tags: ['Food', 'Fashion', 'Sports', 'Finance'],
       summary:
         'Independent market and partnership research across food, fashion, sports and finance.',
       liveUrl: 'https://partnership-lab.vercel.app/#/',
       imageUrl:
         'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85',
-      imageAlt: 'High-contrast monochrome architectural space representing strategic partnership research'
+      imageAlt: 'Editorial architectural studio interior representing Partnership Lab market research'
     },
     {
       index: '02',
       slug: 'pension-steps',
       title: 'PensionSteps',
-      subtitle: 'Workplace Pension Customer Preparation Tool',
       tags: ['Pensions', 'Customer Ops', 'Interactive'],
       summary:
         'An interactive website helping workplace pension members prepare for common customer-service enquiries.',
       liveUrl: 'https://ritul-sawant-portfolio.vercel.app/pension-steps/',
       imageUrl:
         'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85',
-      imageAlt: 'Monochrome editorial workspace representing clear workplace pension enquiry preparation'
+      imageAlt: 'Warm editorial workspace representing PensionSteps enquiry preparation tool'
     }
   ],
 
-  journey: [
+  capsuleItems: [
+    'Diligenta',
+    'University of Stirling',
+    'Oxford Saïd',
+    'Univ. of Michigan',
+    'Microsoft Excel',
+    'Bancs · LMT · WorkSmart'
+  ],
+
+  experienceBlocks: [
     {
-      num: '01',
-      title: 'Diligenta · Pensions Service Advisor',
+      heading: 'Diligenta · Pensions Service Advisor',
       meta: '2025–Present · Stirling, Scotland',
-      summary:
-        'Corporate Defined Contribution (DC) & AVC member enquiries in an FCA-regulated environment; LOA verification, Consumer Duty, GDPR, and audit accuracy across Bancs, LMT, and WorkSmart.'
+      copy:
+        'Supporting corporate Defined Contribution (DC) workplace pension and AVC members in an FCA-regulated environment—explaining complex processes in plain English, verifying Letters of Authority (LOA), and maintaining audit accuracy across Bancs, LMT, and WorkSmart under Consumer Duty and GDPR.'
     },
     {
-      num: '02',
-      title: "Domino's · Store Manager",
+      heading: "Domino's · Store Manager",
       meta: '2024–2025 · Stirling, Scotland',
-      summary:
-        'Supervised shifts of up to 15 colleagues during peak demand, resolved customer escalations, and reconciled ~£5,000 in daily cash takings and banking controls.'
+      copy:
+        'Managed daily store operations, supervised shifts of up to 15 colleagues under peak demand, resolved front-line customer issues calmly, and reconciled daily cash takings of approximately £5,000 with strict banking controls.'
     },
     {
-      num: '03',
-      title: 'University of Stirling · MSc Sports Management',
-      meta: '2022–2025 · Scotland',
-      summary:
-        'Strategic management, stakeholder engagement, research, policy analysis, and evidence-based decision-making.'
+      heading: 'Education · Stirling & Goa',
+      meta: '2018–2025 · Economics & Sports Mgmt',
+      copy:
+        'MSc Sports Management at the University of Stirling (2022–2025: strategic governance, stakeholder engagement, policy analysis) and BA (Hons) Economics at Parvatibai Chowgule College (2018–2021: micro/macroeconomics, statistics, quantitative analysis).'
     },
     {
-      num: '04',
-      title: 'Parvatibai Chowgule College · BA (Hons) Economics',
-      meta: '2018–2021 · Goa, India',
-      summary:
-        'Microeconomics, macroeconomics, statistics, financial-data interpretation, and quantitative analysis.'
+      heading: 'Markets, Research & Toolkit',
+      meta: 'Food · Fashion · Sports · Finance',
+      copy:
+        'Independent market and partnership research across food, fashion, sports and finance. Confirmed toolkit includes Microsoft Excel (VLOOKUP, XLOOKUP, pivot tables), Microsoft Word, PowerPoint & Outlook, cash reconciliation, and AI-assisted web prototyping.'
     }
   ],
 
   credentials: [
     {
-      num: '01 / OXFORD SAÏD',
+      kicker: 'Verified Coursera · Sep 2026',
       title: 'AI Governance',
+      body: 'Executive education covering algorithmic accountability, governance frameworks, and international risk and regulatory compliance (Credential ID TA2SPQ9NXQ7E).',
       issuer: 'Saïd Business School, University of Oxford',
-      date: 'via Coursera · Completed September 2026 · ID TA2SPQ9NXQ7E',
-      verificationUrl: 'https://coursera.org/verify/TA2SPQ9NXQ7E',
-      summary:
-        'Executive education covering algorithmic accountability, governance frameworks, and international risk and regulatory compliance.'
+      verificationUrl: 'https://coursera.org/verify/TA2SPQ9NXQ7E'
     },
     {
-      num: '02 / MICHIGAN',
+      kicker: 'Verified Coursera · Sep 2026',
       title: 'Generative AI: Governance, Policy & Regulation',
+      body: 'Policy trends, institutional AI risk frameworks, and emerging international regulatory approaches (Credential ID SOT2WGCNHEBB).',
       issuer: 'University of Michigan',
-      date: 'via Coursera · Completed September 2026 · ID SOT2WGCNHEBB',
-      verificationUrl: 'https://coursera.org/verify/SOT2WGCNHEBB',
-      summary:
-        'Policy trends, institutional AI risk frameworks, and emerging international regulatory approaches.'
+      verificationUrl: 'https://coursera.org/verify/SOT2WGCNHEBB'
     },
     {
-      num: '03 / UIUC & OPEN UNIVERSITY',
+      kicker: 'Completed Jun 2026',
       title: 'Investment Banking & Retirement Planning',
-      issuer: 'Univ. of Illinois Urbana-Champaign & The Open University',
-      date: 'Coursera & OpenLearn · Completed June 2026',
-      verificationUrl: null,
-      summary:
-        'Financial Analysis and Valuation (UIUC) alongside UK Retirement Planning Made Easy (The Open University).'
+      body: 'Investment Banking: Financial Analysis and Valuation (University of Illinois Urbana-Champaign via Coursera) alongside Retirement Planning Made Easy (The Open University).',
+      issuer: 'UIUC & The Open University',
+      verificationUrl: null
     }
-  ],
-
-  tools: [
-    { name: 'Microsoft Excel', detail: 'Intermediate: VLOOKUP, XLOOKUP, pivot tables & tracking' },
-    { name: 'Bancs, LMT & WorkSmart', detail: 'Enterprise UK workplace pensions administration tools' },
-    { name: 'DC & AVC Pensions', detail: 'Plain-English member communication & complex case notes' },
-    { name: 'LOA, GDPR & Consumer Duty', detail: 'Verification, audit accuracy & Treating Customers Fairly' },
-    { name: 'Market & Partner Research', detail: 'Partner fit analysis across food, fashion, sports & finance' },
-    { name: 'Cash Reconciliation', detail: 'Daily financial controls (~£5,000) & banking documentation' },
-    { name: 'Microsoft Office Suite', detail: 'Word, PowerPoint, Outlook & stakeholder briefs' },
-    { name: 'AI-Assisted Prototyping', detail: 'Interactive web tools built with HTML, CSS & JavaScript' }
   ]
 };
 
-// --- 3. Print-Editorial Components ---
+// --- 3. Minimal SVG Icons ---
+function CircleIcon({ kind }) {
+  const common = {
+    width: '20',
+    height: '20',
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    'stroke-width': '2',
+    'stroke-linecap': 'round',
+    'stroke-linejoin': 'round',
+    'aria-hidden': 'true'
+  };
+  if (kind === 'mail') {
+    return React.createElement('svg', common,
+      React.createElement('rect', { x: '2', y: '4', width: '20', height: '16', rx: '2' }),
+      React.createElement('polyline', { points: '22 6 12 13 2 6' })
+    );
+  }
+  if (kind === 'linkedin') {
+    return React.createElement('svg', common,
+      React.createElement('path', { d: 'M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z' }),
+      React.createElement('rect', { x: '2', y: '9', width: '4', height: '12' }),
+      React.createElement('circle', { cx: '4', cy: '4', r: '2' })
+    );
+  }
+  return React.createElement('svg', common,
+    React.createElement('path', { d: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z' }),
+    React.createElement('polyline', { points: '14 2 14 8 20 8' }),
+    React.createElement('line', { x1: '12', y1: '18', x2: '12', y2: '12' }),
+    React.createElement('polyline', { points: '9 15 12 18 15 15' })
+  );
+}
+
+// --- 4. Sections ---
 function Header({ onNavigate }) {
   const [menuOpen, setMenuOpen] = React.useState(false);
 
   const navItems = [
-    { label: 'Home', id: 'top' },
-    { label: 'Websites', id: 'work' },
-    { label: 'Experience', id: 'experience' },
-    { label: 'About', id: 'about' },
-    { label: 'Credentials', id: 'credentials' },
-    { label: 'Contact', id: 'contact' }
+    { label: 'about', id: 'about' },
+    { label: 'websites', id: 'work' },
+    { label: 'experience', id: 'experience' },
+    { label: 'credentials', id: 'credentials' },
+    { label: 'contact', id: 'contact' }
   ];
 
   const handleNavClick = (e, id) => {
     e.preventDefault();
     setMenuOpen(false);
-    onNavigate(id === 'top' ? null : id);
+    onNavigate(id);
   };
 
   return React.createElement(
@@ -322,110 +332,23 @@ function Header({ onNavigate }) {
       { className: 'site-header', role: 'banner' },
       React.createElement(
         'div',
-        { className: 'container' },
+        { className: 'header-inner' },
         React.createElement(
-          'div',
-          { className: 'masthead-top' },
-          React.createElement(
-            'div',
-            { className: 'masthead-brand-group' },
-            React.createElement(
-              'a',
-              {
-                href: '#/',
-                className: 'wordmark',
-                onClick: (e) => handleNavClick(e, 'top')
-              },
-              portfolioData.profile.name,
-              React.createElement('span', { className: 'wordmark-square', 'aria-hidden': 'true' })
-            ),
-            React.createElement('span', { className: 'masthead-divider', 'aria-hidden': 'true' }),
-            React.createElement('p', { className: 'masthead-tagline' }, portfolioData.profile.subtitle)
-          ),
-          React.createElement(
-            'div',
-            { className: 'masthead-actions' },
-            React.createElement(
-              'a',
-              {
-                href: portfolioData.profile.cvUrl,
-                download: 'Ritul-Sawant-CV.pdf',
-                className: 'btn-red masthead-cta',
-                'aria-label': 'Download Ritul Sawant CV (PDF)'
-              },
-              'Download CV ↓'
-            ),
-            React.createElement(
-              'a',
-              {
-                href: '#contact',
-                className: 'btn-outline masthead-cta masthead-secondary-btn',
-                onClick: (e) => handleNavClick(e, 'contact')
-              },
-              'Get in touch'
-            ),
-            React.createElement(
-              'button',
-              {
-                type: 'button',
-                className: 'icon-btn menu-toggle',
-                'aria-label': 'Toggle navigation menu',
-                'aria-expanded': menuOpen ? 'true' : 'false',
-                onClick: () => setMenuOpen(!menuOpen)
-              },
-              React.createElement(
-                'svg',
-                {
-                  width: '20',
-                  height: '20',
-                  viewBox: '0 0 24 24',
-                  fill: 'none',
-                  stroke: 'currentColor',
-                  'stroke-width': '2',
-                  'stroke-linecap': 'square',
-                  'aria-hidden': 'true'
-                },
-                React.createElement('line', { x1: '3', y1: '6', x2: '21', y2: '6' }),
-                React.createElement('line', { x1: '3', y1: '12', x2: '21', y2: '12' }),
-                React.createElement('line', { x1: '3', y1: '18', x2: '21', y2: '18' })
-              )
-            )
-          )
+          'a',
+          {
+            href: '#/',
+            className: 'brand-link',
+            onClick: (e) => handleNavClick(e, null)
+          },
+          React.createElement('span', { className: 'brand-dot', 'aria-hidden': 'true' }),
+          'ritul sawant'
         ),
         React.createElement(
           'nav',
-          { className: 'primary-nav', 'aria-label': 'Primary navigation' },
+          { className: 'nav-menu', 'aria-label': 'Primary navigation' },
           React.createElement(
             'ul',
-            { className: 'nav-list' },
-            navItems.map((item, idx) =>
-              React.createElement(
-                'li',
-                { key: item.id },
-                React.createElement(
-                  'a',
-                  {
-                    href: item.id === 'top' ? '#/' : '#' + item.id,
-                    className: 'nav-link' + (idx === 0 ? ' is-active' : ''),
-                    'data-nav-id': item.id,
-                    onClick: (e) => handleNavClick(e, item.id)
-                  },
-                  item.label
-                )
-              )
-            )
-          )
-        )
-      ),
-      React.createElement(
-        'div',
-        { className: 'mobile-nav-drawer' + (menuOpen ? ' is-open' : ''), 'aria-hidden': menuOpen ? 'false' : 'true' },
-        React.createElement(
-          'div',
-          { className: 'container' },
-          React.createElement(
-            'ul',
-            { className: 'mobile-nav-list' },
+            { className: 'nav-links' },
             navItems.map((item) =>
               React.createElement(
                 'li',
@@ -433,12 +356,59 @@ function Header({ onNavigate }) {
                 React.createElement(
                   'a',
                   {
-                    href: item.id === 'top' ? '#/' : '#' + item.id,
+                    href: '#' + item.id,
+                    className: 'nav-item-link',
                     onClick: (e) => handleNavClick(e, item.id)
                   },
                   item.label
                 )
               )
+            )
+          )
+        ),
+        React.createElement(
+          'div',
+          { className: 'header-actions' },
+          React.createElement(
+            'a',
+            {
+              href: portfolioData.profile.cvUrl,
+              download: 'Ritul-Sawant-CV.pdf',
+              className: 'btn-butter',
+              'aria-label': 'Download Ritul Sawant CV (PDF)'
+            },
+            'download cv ↓'
+          ),
+          React.createElement(
+            'button',
+            {
+              type: 'button',
+              className: 'mobile-toggle',
+              'aria-expanded': menuOpen ? 'true' : 'false',
+              onClick: () => setMenuOpen(!menuOpen)
+            },
+            menuOpen ? 'close' : 'menu'
+          )
+        )
+      )
+    ),
+    React.createElement(
+      'div',
+      { className: 'mobile-drawer' + (menuOpen ? ' open' : ''), 'aria-hidden': menuOpen ? 'false' : 'true' },
+      React.createElement(
+        'ul',
+        { className: 'mobile-drawer-links' },
+        navItems.map((item) =>
+          React.createElement(
+            'li',
+            { key: item.id },
+            React.createElement(
+              'a',
+              {
+                href: '#' + item.id,
+                onClick: (e) => handleNavClick(e, item.id)
+              },
+              item.label
             )
           )
         )
@@ -450,25 +420,26 @@ function Header({ onNavigate }) {
 function Hero({ profile, onNavigate }) {
   return React.createElement(
     'section',
-    { className: 'hero-section', id: 'top', 'aria-labelledby': 'hero-headline' },
+    { className: 'hero-band', id: 'top', 'aria-label': 'Introduction' },
     React.createElement(
       'div',
       { className: 'container' },
       React.createElement(
         'div',
-        { className: 'hero-grid' },
+        { className: 'hero-type-lockup' },
+        React.createElement('span', { className: 'hero-kicker-butter', 'aria-hidden': 'true' }, 'markets &'),
+        React.createElement('span', { className: 'hero-giant-orange', 'aria-hidden': 'true' }, 'partnerships'),
+        React.createElement('div', { className: 'hero-script-butter', 'aria-label': profile.name }, profile.name)
+      ),
+      React.createElement(
+        'div',
+        { className: 'hero-bottom-row' },
         React.createElement(
           'div',
-          { className: 'hero-copy' },
-          React.createElement(
-            'div',
-            { className: 'label-row' },
-            React.createElement('span', null, 'FEATURED'),
-            React.createElement('span', { className: 'red-dash', 'aria-hidden': 'true' })
-          ),
+          { className: 'hero-tagline-col' },
           React.createElement(
             'h1',
-            { id: 'hero-headline', className: 'hero-headline', 'aria-label': profile.headline },
+            { className: 'hero-tagline', 'aria-label': profile.headline },
             React.createElement('span', { className: 'tagline-phrase tagline-phrase-1' }, 'Market nerd.'),
             React.createElement(
               'span',
@@ -479,29 +450,28 @@ function Hero({ profile, onNavigate }) {
             ),
             React.createElement('span', { className: 'tagline-phrase tagline-phrase-3' }, 'Client whisperer.')
           ),
-          React.createElement('p', { className: 'hero-plain-subtitle' }, profile.subtitle),
-          React.createElement('p', { className: 'hero-subhead' }, profile.heroParagraph),
+          React.createElement('p', { className: 'hero-subtitle' }, profile.subtitle),
           React.createElement(
             'div',
-            { className: 'hero-actions' },
+            { className: 'hero-cta-row' },
             React.createElement(
               'a',
               {
                 href: '#work',
-                className: 'btn-red',
+                className: 'btn-orange',
                 onClick: (e) => {
                   e.preventDefault();
                   onNavigate('work');
                 }
               },
-              'Explore Websites →'
+              'Explore Websites ↓'
             ),
             React.createElement(
               'a',
               {
                 href: profile.cvUrl,
                 download: 'Ritul-Sawant-CV.pdf',
-                className: 'btn-outline'
+                className: 'btn-butter'
               },
               'Download CV (PDF) ↓'
             )
@@ -509,34 +479,36 @@ function Hero({ profile, onNavigate }) {
         ),
         React.createElement(
           'div',
-          { className: 'hero-visual-stage' },
-          React.createElement('div', { className: 'hero-red-block', 'aria-hidden': 'true' }),
+          { className: 'hero-social-circles', 'aria-label': 'Direct links' },
           React.createElement(
-            'div',
-            { className: 'hero-issue-tag' },
-            'ISSUE NO. 01',
-            React.createElement('br', null),
-            'STIRLING · 2026'
+            'a',
+            {
+              href: 'mailto:' + profile.email,
+              className: 'social-circle accent',
+              'aria-label': 'Email Ritul Sawant'
+            },
+            React.createElement(CircleIcon, { kind: 'mail' })
           ),
           React.createElement(
-            'div',
-            { className: 'hero-photo-wrap' },
-            React.createElement('img', {
-              src: profile.heroVisualUrl,
-              alt: 'High-contrast monochrome neoclassical colonnade representing strategy and editorial clarity',
-              className: 'editorial-img'
-            })
+            'a',
+            {
+              href: profile.linkedInUrl,
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              className: 'social-circle',
+              'aria-label': 'Ritul Sawant LinkedIn profile'
+            },
+            React.createElement(CircleIcon, { kind: 'linkedin' })
           ),
           React.createElement(
-            'div',
-            { className: 'hero-overlay-caption', 'aria-hidden': 'true' },
-            React.createElement('span', { className: 'hero-overlay-rule' }),
-            React.createElement(
-              'div',
-              { className: 'hero-overlay-text' },
-              React.createElement('span', null, 'MARKETS &'),
-              React.createElement('span', null, 'PARTNERSHIPS')
-            )
+            'a',
+            {
+              href: profile.cvUrl,
+              download: 'Ritul-Sawant-CV.pdf',
+              className: 'social-circle',
+              'aria-label': 'Download verified CV PDF'
+            },
+            React.createElement(CircleIcon, { kind: 'cv' })
           )
         )
       )
@@ -544,65 +516,117 @@ function Hero({ profile, onNavigate }) {
   );
 }
 
-function WebsitesAndJourney({ projects, journey }) {
+function AboutBand({ profile }) {
   return React.createElement(
     'section',
-    { className: 'picks-latest-section', id: 'work', 'aria-labelledby': 'work-heading' },
+    { className: 'about-band', id: 'about', 'aria-labelledby': 'about-heading' },
     React.createElement(
       'div',
       { className: 'container' },
       React.createElement(
         'div',
-        { className: 'picks-latest-grid' },
-        // Left: Websites & Interactive Projects (2-Card Print Spread)
+        { className: 'about-grid' },
         React.createElement(
           'div',
-          null,
+          { className: 'about-left' },
+          React.createElement(
+            'h2',
+            { id: 'about-heading', className: 'about-big-heading' },
+            'hi',
+            React.createElement('br', null),
+            "i'm ritul!"
+          ),
           React.createElement(
             'div',
-            { className: 'section-bar' },
-            React.createElement(
-              'h2',
-              { id: 'work-heading', className: 'label-row' },
-              React.createElement('span', null, 'Websites & Interactive Projects'),
-              React.createElement('span', { className: 'red-dash', 'aria-hidden': 'true' })
-            ),
-            React.createElement('span', { className: 'section-bar-meta' }, '2 Live Websites →')
+            { className: 'about-meta-strip' },
+            React.createElement('span', { className: 'about-role-kicker' }, profile.subtitle),
+            React.createElement('span', { className: 'about-location-line' }, profile.shortLocation + ', UK')
           ),
+          React.createElement('p', { className: 'about-summary-text' }, profile.heroParagraph),
+          React.createElement(
+            'div',
+            { className: 'about-chips-row' },
+            profile.targetRoles.map((role) =>
+              React.createElement('span', { key: role, className: 'about-role-chip' }, role)
+            )
+          )
+        ),
+        React.createElement(
+          'div',
+          { className: 'about-right' },
+          React.createElement(
+            'div',
+            { className: 'espresso-dots-pill', 'aria-hidden': 'true' },
+            React.createElement('i', null),
+            React.createElement('i', null),
+            React.createElement('i', null)
+          ),
+          React.createElement(
+            'div',
+            { className: 'about-photo-card' },
+            React.createElement('img', {
+              src: profile.aboutVisualUrl,
+              alt: 'Warm butter yellow and espresso editorial desk still life'
+            })
+          )
+        )
+      )
+    )
+  );
+}
+
+function WebsitesShowcase({ projects, capsuleItems }) {
+  return React.createElement(
+    React.Fragment,
+    null,
+    React.createElement(
+      'section',
+      { className: 'work-band', id: 'work', 'aria-labelledby': 'work-heading' },
+      React.createElement(
+        'div',
+        { className: 'container' },
+        React.createElement(
+          'div',
+          { className: 'work-header' },
+          React.createElement('h2', { id: 'work-heading', className: 'work-heading' }, 'Websites & Interactive Projects'),
           React.createElement(
             'p',
-            { className: 'section-intro-copy' },
+            { className: 'work-intro' },
             'A selection of websites and interactive tools I have created, bringing together strategic research, pensions knowledge, and practical customer-focused ideas.'
-          ),
-          React.createElement(
-            'div',
-            { className: 'picks-cards-grid' },
-            projects.map((project) =>
+          )
+        ),
+        React.createElement(
+          'div',
+          { className: 'bento-websites-grid' },
+          projects.map((project) =>
+            React.createElement(
+              'article',
+              { key: project.slug, className: 'bento-website-card' },
               React.createElement(
-                'article',
-                { key: project.slug, className: 'pick-card' },
+                'div',
+                { className: 'bento-media' },
+                React.createElement('img', {
+                  src: project.imageUrl,
+                  alt: project.imageAlt,
+                  loading: 'lazy'
+                }),
+                React.createElement('span', { className: 'bento-index-badge' }, project.index)
+              ),
+              React.createElement(
+                'div',
+                { className: 'bento-body' },
                 React.createElement(
                   'div',
                   null,
                   React.createElement(
                     'div',
-                    { className: 'pick-media' },
-                    React.createElement('img', {
-                      src: project.imageUrl,
-                      alt: project.imageAlt,
-                      className: 'editorial-img',
-                      loading: 'lazy'
-                    })
-                  ),
-                  React.createElement(
-                    'div',
-                    { className: 'pick-tags-row' },
-                    project.tags.map((t) =>
-                      React.createElement('span', { key: t, className: 'pick-tag-chip' }, t)
+                    { className: 'bento-tags' },
+                    project.tags.map((tag) =>
+                      React.createElement('span', { key: tag, className: 'bento-tag' }, tag)
                     )
                   ),
-                  React.createElement('h3', { className: 'pick-title' }, project.title),
-                  React.createElement('p', { className: 'pick-excerpt' }, project.summary)
+                  React.createElement('h3', { className: 'bento-title' }, project.title),
+                  React.createElement('p', { className: 'bento-desc' }, project.summary)
                 ),
                 React.createElement(
                   'a',
@@ -610,7 +634,7 @@ function WebsitesAndJourney({ projects, journey }) {
                     href: project.liveUrl,
                     target: '_blank',
                     rel: 'noopener noreferrer',
-                    className: 'btn-red pick-cta',
+                    className: 'btn-orange bento-cta',
                     'aria-label': 'Visit ' + project.title + ' in a new tab'
                   },
                   'Visit Website ↗'
@@ -618,354 +642,159 @@ function WebsitesAndJourney({ projects, journey }) {
               )
             )
           )
-        ),
-        // Right: Experience & Education Sidebar (Red 01–04 Hairline List)
-        React.createElement(
-          'aside',
-          { className: 'latest-sidebar', id: 'experience', 'aria-labelledby': 'experience-heading' },
-          React.createElement(
-            'div',
-            { className: 'section-bar' },
-            React.createElement(
-              'h2',
-              { id: 'experience-heading', className: 'label-row' },
-              React.createElement('span', null, 'Experience & Education')
-            )
-          ),
-          React.createElement(
-            'ol',
-            { className: 'latest-list' },
-            journey.map((item) =>
-              React.createElement(
-                'li',
-                { key: item.num, className: 'latest-item' },
-                React.createElement('span', { className: 'latest-num', 'aria-hidden': 'true' }, item.num),
-                React.createElement(
-                  'div',
-                  null,
-                  React.createElement('h3', { className: 'latest-title' }, item.title),
-                  React.createElement('div', { className: 'latest-meta' }, item.meta),
-                  React.createElement('p', { className: 'latest-desc' }, item.summary)
-                )
-              )
-            )
-          )
-        )
-      )
-    )
-  );
-}
-
-function AboutFeature({ profile }) {
-  return React.createElement(
-    'section',
-    { className: 'about-feature-section', id: 'about', 'aria-labelledby': 'about-heading' },
-    React.createElement(
-      'div',
-      { className: 'container' },
-      React.createElement(
-        'div',
-        { className: 'section-bar' },
-        React.createElement(
-          'h2',
-          { id: 'about-heading', className: 'label-row' },
-          React.createElement('span', null, 'About'),
-          React.createElement('span', { className: 'red-dash', 'aria-hidden': 'true' })
-        ),
-        React.createElement('span', { className: 'section-bar-meta' }, 'Stirling, Scotland · UK')
-      ),
-      React.createElement(
-        'div',
-        { className: 'motion-spread' },
-        React.createElement(
-          'div',
-          { className: 'motion-media' },
-          React.createElement('img', {
-            src: profile.aboutVisualUrl,
-            alt: 'High-contrast monochrome architectural facade with red editorial accent',
-            className: 'editorial-img',
-            loading: 'lazy'
-          })
-        ),
-        React.createElement(
-          'div',
-          null,
-          React.createElement('h3', { className: 'motion-headline' }, 'Economics in Motion'),
-          React.createElement(
-            'div',
-            { className: 'about-paragraphs' },
-            profile.aboutText.map((para, i) => React.createElement('p', { key: i }, para))
-          ),
-          React.createElement(
-            'div',
-            { className: 'role-chips-row' },
-            profile.targetRoles.map((role) =>
-              React.createElement('span', { key: role, className: 'role-chip' }, role)
-            )
-          ),
-          React.createElement(
-            'a',
-            {
-              href: profile.cvUrl,
-              download: 'Ritul-Sawant-CV.pdf',
-              className: 'btn-red'
-            },
-            'Download CV (PDF) ↓'
-          )
-        )
-      )
-    )
-  );
-}
-
-function CredentialsAndToolkit({ credentials, tools }) {
-  return React.createElement(
-    'section',
-    { className: 'credentials-section', id: 'credentials', 'aria-labelledby': 'credentials-heading' },
-    React.createElement(
-      'div',
-      { className: 'container' },
-      React.createElement(
-        'div',
-        { className: 'section-bar' },
-        React.createElement(
-          'h2',
-          { id: 'credentials-heading', className: 'label-row' },
-          React.createElement('span', null, 'Verified Credentials'),
-          React.createElement('span', { className: 'red-dash', 'aria-hidden': 'true' })
-        ),
-        React.createElement('span', { className: 'section-bar-meta' }, 'Oxford · Michigan · UIUC · Open Univ.')
-      ),
-      React.createElement(
-        'div',
-        { className: 'credentials-grid' },
-        credentials.map((cert) =>
-          React.createElement(
-            'article',
-            { key: cert.num, className: 'credential-card' },
-            React.createElement(
-              'div',
-              null,
-              React.createElement('div', { className: 'credential-num' }, cert.num),
-              React.createElement('h3', { className: 'credential-title' }, cert.title),
-              React.createElement('p', { className: 'credential-summary' }, cert.summary)
-            ),
-            React.createElement(
-              'div',
-              { className: 'credential-footer' },
-              React.createElement(
-                'div',
-                null,
-                React.createElement('span', { className: 'credential-issuer' }, cert.issuer),
-                React.createElement('span', { className: 'credential-date' }, cert.date)
-              ),
-              cert.verificationUrl
-                ? React.createElement(
-                    'a',
-                    {
-                      href: cert.verificationUrl,
-                      target: '_blank',
-                      rel: 'noopener noreferrer',
-                      className: 'verify-link'
-                    },
-                    'Verify ↗'
-                  )
-                : null
-            )
-          )
-        )
-      ),
-      React.createElement(
-        'div',
-        { id: 'skills' },
-        React.createElement(
-          'div',
-          { className: 'toolkit-subbar' },
-          React.createElement(
-            'h3',
-            { className: 'label-row' },
-            React.createElement('span', null, 'Tools & Capabilities'),
-            React.createElement('span', { className: 'red-dash', 'aria-hidden': 'true' })
-          )
-        ),
-        React.createElement(
-          'div',
-          { className: 'tools-grid' },
-          tools.map((t) =>
-            React.createElement(
-              'div',
-              { key: t.name, className: 'tool-cell' },
-              React.createElement('strong', null, t.name),
-              React.createElement('span', null, t.detail)
-            )
-          )
-        )
-      )
-    )
-  );
-}
-
-function ContactAndFooter({ profile, onNavigate }) {
-  const footerLinks = [
-    { label: 'Home', id: null },
-    { label: 'Websites', id: 'work' },
-    { label: 'Experience', id: 'experience' },
-    { label: 'About', id: 'about' },
-    { label: 'Credentials', id: 'credentials' },
-    { label: 'Contact', id: 'contact' }
-  ];
-
-  return React.createElement(
-    React.Fragment,
-    null,
-    React.createElement(
-      'section',
-      { className: 'contact-section', id: 'contact', 'aria-labelledby': 'contact-heading' },
-      React.createElement(
-        'div',
-        { className: 'container' },
-        React.createElement(
-          'div',
-          { className: 'section-bar' },
-          React.createElement(
-            'h2',
-            { id: 'contact-heading', className: 'label-row' },
-            React.createElement('span', null, 'Contact'),
-            React.createElement('span', { className: 'red-dash', 'aria-hidden': 'true' })
-          ),
-          React.createElement('span', { className: 'section-bar-meta' }, 'Open to UK Opportunities')
-        ),
-        React.createElement(
-          'div',
-          { className: 'contact-spread' },
-          React.createElement(
-            'div',
-            null,
-            React.createElement('h3', { className: 'contact-headline' }, "Let's Start a Conversation."),
-            React.createElement(
-              'p',
-              { className: 'contact-intro' },
-              'Open to early-career roles in strategic partnerships, client relations, market research, and financial-services operations across the UK.'
-            ),
-            React.createElement(
-              'a',
-              { href: 'mailto:' + profile.email, className: 'btn-red' },
-              'Email Ritul →'
-            )
-          ),
-          React.createElement(
-            'ul',
-            { className: 'contact-links-list' },
-            React.createElement(
-              'li',
-              null,
-              React.createElement(
-                'a',
-                { href: 'mailto:' + profile.email, className: 'contact-link-row' },
-                React.createElement('span', { className: 'contact-link-label' }, 'Email'),
-                React.createElement('span', { className: 'contact-link-val' }, profile.email)
-              )
-            ),
-            React.createElement(
-              'li',
-              null,
-              React.createElement(
-                'a',
-                {
-                  href: profile.linkedInUrl,
-                  target: '_blank',
-                  rel: 'noopener noreferrer',
-                  className: 'contact-link-row'
-                },
-                React.createElement('span', { className: 'contact-link-label' }, 'LinkedIn'),
-                React.createElement('span', { className: 'contact-link-val' }, profile.linkedInLabel + ' ↗')
-              )
-            ),
-            React.createElement(
-              'li',
-              null,
-              React.createElement(
-                'a',
-                {
-                  href: profile.cvUrl,
-                  download: 'Ritul-Sawant-CV.pdf',
-                  className: 'contact-link-row'
-                },
-                React.createElement('span', { className: 'contact-link-label' }, 'Curriculum Vitae'),
-                React.createElement('span', { className: 'contact-link-val' }, 'Download Verified CV (PDF) ↓')
-              )
-            ),
-            React.createElement(
-              'li',
-              null,
-              React.createElement(
-                'div',
-                { className: 'contact-link-row' },
-                React.createElement('span', { className: 'contact-link-label' }, 'Location'),
-                React.createElement('span', { className: 'contact-link-val' }, profile.location)
-              )
-            )
-          )
         )
       )
     ),
     React.createElement(
-      'footer',
-      { className: 'site-footer', role: 'contentinfo' },
+      'div',
+      { className: 'pill-strip-section', 'aria-label': 'Key institutions and operational tools' },
       React.createElement(
         'div',
         { className: 'container' },
         React.createElement(
           'div',
-          { className: 'footer-top' },
-          React.createElement(
-            'a',
-            {
-              href: '#/',
-              className: 'wordmark',
-              style: { fontSize: '1.35rem' },
-              onClick: (e) => {
-                e.preventDefault();
-                onNavigate(null);
-              }
-            },
-            profile.name,
-            React.createElement('span', { className: 'wordmark-square', 'aria-hidden': 'true' })
-          ),
-          React.createElement(
-            'ul',
-            { className: 'footer-nav', 'aria-label': 'Footer navigation' },
-            footerLinks.map((lk) =>
-              React.createElement(
-                'li',
-                { key: lk.label },
-                React.createElement(
-                  'a',
-                  {
-                    href: lk.id ? '#' + lk.id : '#/',
-                    onClick: (e) => {
-                      e.preventDefault();
-                      onNavigate(lk.id);
-                    }
-                  },
-                  lk.label
-                )
-              )
+          { className: 'butter-capsule-bar' },
+          capsuleItems.map((item) =>
+            React.createElement(
+              'span',
+              { key: item, className: 'capsule-item' },
+              React.createElement('span', { className: 'capsule-dot', 'aria-hidden': 'true' }),
+              item
             )
           )
-        ),
-        React.createElement(
-          'div',
-          { className: 'footer-bottom' },
-          React.createElement('span', null, 'ISSUE NO. 01 / 2026 — ' + profile.shortLocation.toUpperCase()),
-          React.createElement('p', { className: 'footer-disclaimer' }, profile.disclaimer)
         )
       )
     )
   );
 }
 
-// --- 4. Main App Container ---
+function ExperienceAndCredentials({ experienceBlocks, credentials }) {
+  return React.createElement(
+    'section',
+    { className: 'details-band', id: 'experience', 'aria-label': 'Experience and verified credentials' },
+    React.createElement(
+      'div',
+      { className: 'container' },
+      React.createElement(
+        'div',
+        { className: 'details-split' },
+        // Left: 2x2 Italic-Headed Experience & Toolkit Grid
+        React.createElement(
+          'div',
+          { className: 'details-2x2', id: 'skills' },
+          experienceBlocks.map((blk) =>
+            React.createElement(
+              'article',
+              { key: blk.heading, className: 'detail-block' },
+              React.createElement('h3', { className: 'detail-heading' }, blk.heading),
+              React.createElement('div', { className: 'detail-meta' }, blk.meta),
+              React.createElement('p', { className: 'detail-copy' }, blk.copy)
+            )
+          )
+        ),
+        // Right: Stacked Butter-Yellow Speech-Bubble Verified Credentials
+        React.createElement(
+          'div',
+          { className: 'speech-stack', id: 'credentials' },
+          credentials.map((cert) =>
+            React.createElement(
+              'article',
+              { key: cert.title, className: 'speech-bubble' },
+              React.createElement('div', { className: 'speech-kicker' }, cert.kicker),
+              React.createElement('h3', { className: 'speech-title' }, cert.title),
+              React.createElement('p', { className: 'speech-body' }, cert.body),
+              React.createElement(
+                'div',
+                { className: 'speech-footer' },
+                React.createElement('span', { className: 'speech-issuer' }, cert.issuer),
+                cert.verificationUrl
+                  ? React.createElement(
+                      'a',
+                      {
+                        href: cert.verificationUrl,
+                        target: '_blank',
+                        rel: 'noopener noreferrer',
+                        className: 'speech-verify'
+                      },
+                      'Verify ↗'
+                    )
+                  : null
+              )
+            )
+          )
+        )
+      )
+    )
+  );
+}
+
+function ContactFooter({ profile }) {
+  return React.createElement(
+    'footer',
+    { className: 'contact-band', id: 'contact', role: 'contentinfo' },
+    React.createElement(
+      'div',
+      { className: 'container' },
+      React.createElement(
+        'div',
+        { className: 'contact-top' },
+        React.createElement(
+          'h2',
+          { className: 'contact-display' },
+          "let's",
+          React.createElement('br', null),
+          'talk',
+          React.createElement('span', null, '.')
+        ),
+        React.createElement(
+          'div',
+          { className: 'contact-right' },
+          React.createElement(
+            'p',
+            { className: 'contact-lead' },
+            'Open to early-career roles in strategic partnerships, client relations, market research, and financial-services operations across the UK.'
+          ),
+          React.createElement(
+            'div',
+            { className: 'contact-actions' },
+            React.createElement(
+              'a',
+              { href: 'mailto:' + profile.email, className: 'btn-orange' },
+              profile.email
+            ),
+            React.createElement(
+              'a',
+              {
+                href: profile.linkedInUrl,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                className: 'btn-espresso'
+              },
+              'LinkedIn ↗'
+            ),
+            React.createElement(
+              'a',
+              {
+                href: profile.cvUrl,
+                download: 'Ritul-Sawant-CV.pdf',
+                className: 'btn-espresso'
+              },
+              'Download CV ↓'
+            )
+          )
+        )
+      ),
+      React.createElement(
+        'div',
+        { className: 'footer-bottom' },
+        React.createElement('span', null, profile.name + ' · ' + profile.location),
+        React.createElement('p', { className: 'footer-disclaimer' }, profile.disclaimer)
+      )
+    )
+  );
+}
+
+// --- 5. Main App Container ---
 function App() {
   React.useEffect(() => {
     const handleHashChange = () => {
@@ -985,33 +814,9 @@ function App() {
       }
     };
 
-    const handleScrollSpy = () => {
-      const links = document.querySelectorAll('.nav-link[data-nav-id]');
-      if (!links.length) return;
-      const ids = ['top', 'work', 'experience', 'about', 'credentials', 'contact'];
-      let current = 'top';
-      if (window.scrollY >= 120) {
-        ids.forEach((id) => {
-          const sec = document.getElementById(id);
-          if (sec) {
-            const top = sec.getBoundingClientRect().top;
-            if (top <= 180) current = id;
-          }
-        });
-      }
-      links.forEach((link) => {
-        const active = link.getAttribute('data-nav-id') === current;
-        link.classList.toggle('is-active', active);
-      });
-    };
-
     handleHashChange();
     window.addEventListener('hashchange', handleHashChange);
-    window.addEventListener('scroll', handleScrollSpy, { passive: true });
-    return () => {
-      window.removeEventListener('hashchange', handleHashChange);
-      window.removeEventListener('scroll', handleScrollSpy);
-    };
+    return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
   const handleNavigate = (sectionId) => {
@@ -1038,26 +843,25 @@ function App() {
         profile: portfolioData.profile,
         onNavigate: handleNavigate
       }),
-      React.createElement(WebsitesAndJourney, {
-        projects: portfolioData.projects,
-        journey: portfolioData.journey
-      }),
-      React.createElement(AboutFeature, {
+      React.createElement(AboutBand, {
         profile: portfolioData.profile
       }),
-      React.createElement(CredentialsAndToolkit, {
-        credentials: portfolioData.credentials,
-        tools: portfolioData.tools
+      React.createElement(WebsitesShowcase, {
+        projects: portfolioData.projects,
+        capsuleItems: portfolioData.capsuleItems
       }),
-      React.createElement(ContactAndFooter, {
-        profile: portfolioData.profile,
-        onNavigate: handleNavigate
+      React.createElement(ExperienceAndCredentials, {
+        experienceBlocks: portfolioData.experienceBlocks,
+        credentials: portfolioData.credentials
       })
-    )
+    ),
+    React.createElement(ContactFooter, {
+      profile: portfolioData.profile
+    })
   );
 }
 
-// --- 5. Mount ---
+// --- 6. Mount ---
 function mount() {
   rootElement = document.getElementById('root');
   if (!rootElement) return;
