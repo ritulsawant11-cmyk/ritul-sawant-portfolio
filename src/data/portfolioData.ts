@@ -159,6 +159,20 @@ export const portfolioData: PortfolioData = {
       liveUrl: 'https://snoozebrew-game.vercel.app/',
       embedUrl: 'https://snoozebrew-game.vercel.app/',
       toolUrl: 'https://snoozebrew-game.vercel.app/'
+    },
+    {
+      slug: 'marketing-lab',
+      title: 'Marketing Lab',
+      subtitle: 'Market Research & Campaign Ideas',
+      category: 'Web Application',
+      tag: 'FOOD · FASHION · LIFESTYLE · SPORTS',
+      statusBadge: 'Live Website',
+      featured: false,
+      summary:
+        'Independent market research and speculative marketing campaign ideas across food, fashion, lifestyle and sports.',
+      liveUrl: 'https://marketingportfolio-umber.vercel.app/',
+      embedUrl: 'https://marketingportfolio-umber.vercel.app/',
+      toolUrl: 'https://marketingportfolio-umber.vercel.app/'
     }
   ],
 

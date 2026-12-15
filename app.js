@@ -218,6 +218,18 @@ const portfolioData = {
       liveUrl: 'https://snoozebrew-game.vercel.app/',
       imageUrl: 'public/assets/snoozebrew-preview.jpg',
       imageAlt: 'SnoozeBrew Café cozy marketing browser game featuring Bear Manager and café storefront'
+    },
+    {
+      index: '04',
+      slug: 'marketing-lab',
+      title: 'Marketing Lab',
+      tags: ['Food', 'Fashion', 'Lifestyle', 'Sports'],
+      summary:
+        'Independent market research and speculative marketing campaign ideas across food, fashion, lifestyle and sports.',
+      liveUrl: 'https://marketingportfolio-umber.vercel.app/',
+      imageUrl:
+        'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=85',
+      imageAlt: 'Editorial notebook and fountain pen representing Marketing Lab research and campaign planning'
     }
   ],
 

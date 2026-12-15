@@ -119,6 +119,8 @@ def run_suite():
     check('SnoozeBrew Café' in data and 'SnoozeBrew Café' in app_js, "Project: SnoozeBrew Café present")
     check('https://snoozebrew-game.vercel.app/' in data and 'https://snoozebrew-game.vercel.app/' in app_js, "SnoozeBrew Café points to verified live game URL")
     check(os.path.exists(os.path.join(PORTFOLIO_DIR, 'public/assets/snoozebrew-preview.jpg')), "SnoozeBrew Café preview image exists")
+    check('Marketing Lab' in data and 'Marketing Lab' in app_js, "Project: Marketing Lab present")
+    check('https://marketingportfolio-umber.vercel.app/' in data and 'https://marketingportfolio-umber.vercel.app/' in app_js, "Marketing Lab points to verified live website URL")
     check('PensionQuest' not in data and 'PensionQuest' not in app_js, "Project: PensionQuest removed from portfolio")
 
     # Negative checks: Old individual case studies are removed from portfolio
