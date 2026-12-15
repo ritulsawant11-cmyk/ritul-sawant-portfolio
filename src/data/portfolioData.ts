@@ -145,6 +145,20 @@ export const portfolioData: PortfolioData = {
       liveUrl: 'https://ritul-sawant-portfolio.vercel.app/pension-steps/',
       embedUrl: '/pension-steps/',
       toolUrl: 'https://ritul-sawant-portfolio.vercel.app/pension-steps/'
+    },
+    {
+      slug: 'snoozebrew-cafe',
+      title: 'SnoozeBrew Café',
+      subtitle: 'Cozy Marketing Fundamentals Browser Game',
+      category: 'Web Game',
+      tag: 'MARKETING · WEB GAME · INTERACTIVE',
+      statusBadge: 'Playable Web Game',
+      featured: false,
+      summary:
+        'A cozy storybook browser game teaching real-world startup marketing fundamentals across six interactive launch days.',
+      liveUrl: 'https://snoozebrew-game.vercel.app/',
+      embedUrl: 'https://snoozebrew-game.vercel.app/',
+      toolUrl: 'https://snoozebrew-game.vercel.app/'
     }
   ],
 

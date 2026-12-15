@@ -637,8 +637,8 @@ a {
 
 .bento-websites-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
 }
 
 .bento-website-card {
@@ -997,6 +997,10 @@ a {
   .about-grid,
   .details-split {
     grid-template-columns: 1fr;
+  }
+
+  .bento-websites-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .about-right {

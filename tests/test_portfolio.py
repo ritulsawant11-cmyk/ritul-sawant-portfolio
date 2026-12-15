@@ -113,9 +113,12 @@ def run_suite():
     with open(app_js_path, 'r', encoding='utf-8') as f:
         app_js = f.read()
 
-    # Projects: Partnership Lab & PensionSteps (PensionQuest removed)
+    # Projects: Partnership Lab, PensionSteps & SnoozeBrew Café (PensionQuest removed)
     check('Partnership Lab' in data and 'Partnership Lab' in app_js, "Project: Partnership Lab website present")
     check('PensionSteps' in data and 'PensionSteps' in app_js, "Project: PensionSteps present")
+    check('SnoozeBrew Café' in data and 'SnoozeBrew Café' in app_js, "Project: SnoozeBrew Café present")
+    check('https://snoozebrew-game.vercel.app/' in data and 'https://snoozebrew-game.vercel.app/' in app_js, "SnoozeBrew Café points to verified live game URL")
+    check(os.path.exists(os.path.join(PORTFOLIO_DIR, 'public/assets/snoozebrew-preview.jpg')), "SnoozeBrew Café preview image exists")
     check('PensionQuest' not in data and 'PensionQuest' not in app_js, "Project: PensionQuest removed from portfolio")
 
     # Negative checks: Old individual case studies are removed from portfolio

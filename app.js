@@ -207,6 +207,17 @@ const portfolioData = {
       imageUrl:
         'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85',
       imageAlt: 'Warm editorial workspace representing PensionSteps enquiry preparation tool'
+    },
+    {
+      index: '03',
+      slug: 'snoozebrew-cafe',
+      title: 'SnoozeBrew Café',
+      tags: ['Marketing', 'Web Game', 'Interactive'],
+      summary:
+        'A cozy storybook browser game teaching real-world startup marketing fundamentals across six interactive launch days.',
+      liveUrl: 'https://snoozebrew-game.vercel.app/',
+      imageUrl: 'public/assets/snoozebrew-preview.jpg',
+      imageAlt: 'SnoozeBrew Café cozy marketing browser game featuring Bear Manager and café storefront'
     }
   ],
 
