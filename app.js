@@ -1,14 +1,13 @@
 /**
  * Ritul Sawant — Retro-Editorial Portfolio
  * Focus: Strategic Partnerships & Marketing Strategy
- * Standalone ES Module Client Application (data sourced from ./src/data/projects.js)
+ * Showcases 4 Live Projects: Partnership Lab, Marketing Lab, SnoozeBrew Café, PensionSteps
  */
 
 import {
   projects,
-  interactiveBuilds,
   whereTheyMeetItems
-} from './src/data/projects.js?v=21';
+} from './src/data/projects.js?v=22';
 
 // --- 1. Minimal React-Compatible Runtime (with SVG namespace support) ---
 const React = (() => {
@@ -185,7 +184,7 @@ const portfolioData = {
     bioParagraphs: [
       'I am an early-career professional based in Stirling, Scotland with a BA (Hons) in Economics (Parvatibai Chowgule College), an MSc in Sports Management (University of Stirling), and front-line corporate pensions customer service experience.',
       'Working directly with customers taught me where unclear messaging creates friction—and leading busy store teams at Domino’s grounded me in day-to-day operations, audit discipline, and calm problem-solving.',
-      'This portfolio brings together my independent work across two tracks: evaluating strategic partnerships with structured economics, and breaking down or designing practical marketing strategies.'
+      'This portfolio brings together my four live independent projects across strategic partnerships, marketing research, interactive marketing learning, and customer enquiry guidance.'
     ],
     pillars: [
       {
@@ -196,11 +195,11 @@ const portfolioData = {
       {
         kicker: 'Pillar B · Marketing Strategy',
         title: 'How brands market—and how I would market for them',
-        body: 'Brand teardowns, audience segmentation, clear positioning, 90-day campaign plans, and lifecycle email sequences.'
+        body: 'Market research teardowns, audience segmentation, clear positioning, campaign plans, and interactive marketing builds.'
       }
     ],
     statusPill: 'Seeking Roles in Strategic Partnerships & Marketing',
-    portraitUrl: 'public/assets/about-editorial.jpg?v=21',
+    portraitUrl: 'public/assets/about-editorial.jpg?v=22',
     basedText: 'Stirling, Scotland (Hybrid / Remote UK)',
     focusText: 'Strategic Partnerships & Marketing Strategy',
     email: 'ritul.sawant11@gmail.com',
@@ -216,28 +215,28 @@ const portfolioData = {
       num: '01',
       title: 'Strategic Partnership Frameworks',
       description:
-        'Capability fit scoring, build-vs-partner trade-offs, Company A + Company B value mapping, and bounded 6-month commercial pilots.',
+        'Capability fit scoring, build-vs-partner trade-offs, and bounded 6-month commercial pilot design.',
       targetId: 'project-partnership-lab',
       targetTrack: 'partnerships',
-      ctaLabel: 'Explore Partnerships →'
+      ctaLabel: 'See Partnership Lab →'
     },
     {
       num: '02',
       title: 'Marketing Strategy & Campaign Planning',
       description:
-        'Brand teardowns, audience segmentation, positioning, 90-day channel plans, and practical experiments grounded in clear KPIs.',
-      targetId: 'project-marketing-decathlon',
+        'Market research, audience segmentation, positioning, and multi-channel campaign concepts across consumer sectors.',
+      targetId: 'project-marketing-lab',
       targetTrack: 'marketing',
-      ctaLabel: 'Explore Marketing →'
+      ctaLabel: 'See Marketing Lab →'
     },
     {
       num: '03',
       title: 'Email & Customer Lifecycle Marketing',
       description:
-        'Plain-English welcome, nurture, and re-engagement sequences built around customer questions, preference control, and A/B testing.',
-      targetId: 'project-marketing-decathlon',
+        'Plain-English customer messaging, onboarding journeys, pricing psychology, trust, and referral loops.',
+      targetId: 'project-snoozebrew',
       targetTrack: 'marketing',
-      ctaLabel: 'See Sample Emails →'
+      ctaLabel: 'See SnoozeBrew →'
     },
     {
       num: '04',
@@ -318,164 +317,8 @@ const portfolioData = {
   ]
 };
 
-// --- 3. Reusable Visual & Interactive Components ---
-function PartnershipEquationCard({ equation, inline }) {
-  if (!equation) return null;
-  return React.createElement(
-    'div',
-    { className: 'equation-card' + (inline ? ' is-inline' : '') },
-    React.createElement('span', { className: 'equation-label' }, 'Partnership Formula · Company A + Company B → Outcome'),
-    React.createElement(
-      'div',
-      { className: 'equation-grid' },
-      React.createElement(
-        'div',
-        { className: 'equation-node' },
-        React.createElement('small', null, 'Company A'),
-        React.createElement('strong', null, equation.companyA),
-        React.createElement('span', null, equation.companyARole)
-      ),
-      React.createElement('div', { className: 'equation-op', 'aria-hidden': 'true' }, '+'),
-      React.createElement(
-        'div',
-        { className: 'equation-node' },
-        React.createElement('small', null, 'Company B'),
-        React.createElement('strong', null, equation.companyB),
-        React.createElement('span', null, equation.companyBRole)
-      )
-    ),
-    React.createElement(
-      'div',
-      { className: 'equation-outcome' },
-      React.createElement('small', null, '→ Joint Outcome'),
-      React.createElement('p', null, equation.outcome)
-    )
-  );
-}
-
-function SampleEmailMockup({ projectId, emails, activeEmailId, onSelectEmail }) {
-  if (!emails || !emails.length) return null;
-  const current = emails.find((em) => em.id === activeEmailId) || emails[0];
-
-  return React.createElement(
-    'div',
-    {
-      className: 'email-mockup',
-      role: 'region',
-      'aria-label': 'Sample email mock-up'
-    },
-    React.createElement(
-      'div',
-      { className: 'email-chrome' },
-      React.createElement('span', { className: 'email-chrome-title' }, 'Sample Email Mock-Up'),
-      React.createElement(
-        'div',
-        { className: 'email-stage-tabs', role: 'tablist', 'aria-label': 'Email sequence stage' },
-        emails.map((em) => {
-          const isActive = em.id === current.id;
-          return React.createElement(
-            'button',
-            {
-              key: em.id,
-              type: 'button',
-              role: 'tab',
-              'aria-selected': isActive ? 'true' : 'false',
-              className: 'email-stage-tab' + (isActive ? ' is-active' : ''),
-              onClick: () => onSelectEmail(projectId, em.id)
-            },
-            em.stageLabel
-          );
-        })
-      )
-    ),
-    React.createElement(
-      'div',
-      { className: 'email-meta-bar' },
-      React.createElement(
-        'div',
-        { className: 'email-meta-line' },
-        React.createElement('span', { className: 'email-meta-key' }, 'From'),
-        React.createElement('span', { className: 'email-meta-val' }, current.fromName)
-      ),
-      React.createElement(
-        'div',
-        { className: 'email-meta-line' },
-        React.createElement('span', { className: 'email-meta-key' }, 'Subject'),
-        React.createElement('span', { className: 'email-meta-val is-subject' }, current.subjectLine)
-      ),
-      React.createElement(
-        'div',
-        { className: 'email-meta-line' },
-        React.createElement('span', { className: 'email-meta-key' }, 'Preview'),
-        React.createElement('span', { className: 'email-meta-val is-preview' }, current.previewText)
-      )
-    ),
-    React.createElement(
-      'div',
-      { className: 'email-canvas' },
-      React.createElement('span', { className: 'email-timing-tag' }, current.sendTiming),
-      React.createElement('p', { className: 'email-greeting' }, current.greeting),
-      current.bodyParagraphs.map((para, idx) =>
-        React.createElement('p', { key: idx, className: 'email-body-p' }, para)
-      ),
-      React.createElement('span', { className: 'email-cta-btn' }, current.ctaLabel),
-      current.ctaNote
-        ? React.createElement('p', { className: 'email-footnote' }, current.ctaNote)
-        : null
-    )
-  );
-}
-
-function TeardownPreviewCard({ teardown }) {
-  if (!teardown) return null;
-  return React.createElement(
-    'div',
-    { className: 'teardown-preview' },
-    React.createElement(
-      'div',
-      { className: 'teardown-preview-head' },
-      React.createElement('strong', null, 'Teardown Scorecard'),
-      React.createElement('span', { className: 'eyebrow-badge is-mustard' }, 'B1 Template')
-    ),
-    React.createElement(
-      'div',
-      { className: 'concept-chips', 'aria-label': 'Marketing concepts covered' },
-      teardown.conceptsUsed.map((concept) =>
-        React.createElement('span', { key: concept, className: 'concept-chip' }, concept)
-      )
-    ),
-    React.createElement(
-      'div',
-      { className: 'teardown-mini-block' },
-      React.createElement('small', null, 'Audience & Positioning'),
-      React.createElement('p', null, teardown.audienceAndPositioning)
-    ),
-    React.createElement(
-      'div',
-      { className: 'teardown-split' },
-      React.createElement(
-        'div',
-        { className: 'teardown-mini-block' },
-        React.createElement('small', null, 'What Works'),
-        React.createElement('p', null, teardown.whatWorks)
-      ),
-      React.createElement(
-        'div',
-        { className: 'teardown-mini-block' },
-        React.createElement('small', null, 'What Does Not'),
-        React.createElement('p', null, teardown.whatDoesnt)
-      )
-    ),
-    React.createElement(
-      'div',
-      { className: 'teardown-mini-block' },
-      React.createElement('small', null, 'What I Would Test'),
-      React.createElement('p', null, teardown.whatIdTest)
-    )
-  );
-}
-
-function BrowserMockup() {
+// --- 3. Layered Device Mockup Components (Tailored to the 4 Live Projects) ---
+function PartnershipLabMockup() {
   return React.createElement(
     'div',
     { className: 'browser-mockup', 'aria-hidden': 'true' },
@@ -497,8 +340,8 @@ function BrowserMockup() {
       React.createElement(
         'div',
         { className: 'mock-banner' },
-        React.createElement('small', null, 'EMPIRICAL ASSESSMENT WORKSPACE'),
-        React.createElement('strong', null, '7-Step Capability Fit & Commercial Pilot Matrix')
+        React.createElement('small', null, 'INDEPENDENT RESEARCH PLATFORM'),
+        React.createElement('strong', null, 'Strategic Capability Fit & Commercial Pilot Matrix')
       ),
       React.createElement(
         'div',
@@ -521,7 +364,7 @@ function BrowserMockup() {
           'div',
           { className: 'mock-table-row' },
           React.createElement('span', null, 'Capability Complementarity'),
-          React.createElement('span', null, 'API & UX gap closure'),
+          React.createElement('span', null, 'Product & UX gap closure'),
           React.createElement('span', { className: 'score-pill' }, 'High Fit')
         ),
         React.createElement(
@@ -543,7 +386,105 @@ function BrowserMockup() {
   );
 }
 
-function DualPhonesMockup() {
+function MarketingLabMockup() {
+  return React.createElement(
+    'div',
+    { className: 'browser-mockup', 'aria-hidden': 'true' },
+    React.createElement(
+      'div',
+      { className: 'browser-topbar' },
+      React.createElement(
+        'div',
+        { className: 'browser-dots' },
+        React.createElement('span', null),
+        React.createElement('span', null),
+        React.createElement('span', null)
+      ),
+      React.createElement('div', { className: 'browser-url' }, 'marketingportfolio-umber.vercel.app')
+    ),
+    React.createElement(
+      'div',
+      { className: 'browser-screen' },
+      React.createElement(
+        'div',
+        { className: 'mock-banner' },
+        React.createElement('small', null, 'MARKETING LAB · MARKET RESEARCH & CAMPAIGNS'),
+        React.createElement('strong', null, 'Food, Fashion, Lifestyle & Sports')
+      ),
+      React.createElement(
+        'div',
+        { className: 'mock-matrix-grid' },
+        React.createElement('div', { className: 'mock-metric-tile' }, React.createElement('span', null, 'Track 01'), React.createElement('strong', null, 'Research')),
+        React.createElement('div', { className: 'mock-metric-tile' }, React.createElement('span', null, 'Track 02'), React.createElement('strong', null, 'Campaigns')),
+        React.createElement('div', { className: 'mock-metric-tile' }, React.createElement('span', null, 'Sectors'), React.createElement('strong', null, '4 Verticals'))
+      ),
+      React.createElement(
+        'div',
+        { className: 'mock-table' },
+        React.createElement(
+          'div',
+          { className: 'mock-table-row is-head' },
+          React.createElement('span', null, 'Section'),
+          React.createElement('span', null, 'Focus'),
+          React.createElement('span', null, 'Format')
+        ),
+        React.createElement(
+          'div',
+          { className: 'mock-table-row' },
+          React.createElement('span', null, 'Market Research'),
+          React.createElement('span', null, 'How real brands market'),
+          React.createElement('span', { className: 'score-pill' }, 'Teardowns')
+        ),
+        React.createElement(
+          'div',
+          { className: 'mock-table-row' },
+          React.createElement('span', null, "How I'd Market It"),
+          React.createElement('span', null, 'Email, social, paid & events'),
+          React.createElement('span', { className: 'score-pill' }, 'Campaigns')
+        )
+      )
+    )
+  );
+}
+
+function SnoozeBrewMockup() {
+  return React.createElement(
+    'div',
+    { className: 'tablet-mockup', 'aria-hidden': 'true' },
+    React.createElement(
+      'div',
+      { className: 'tablet-screen' },
+      React.createElement(
+        'div',
+        { className: 'story-pane' },
+        React.createElement(
+          'div',
+          { className: 'story-badge-row' },
+          React.createElement('span', { className: 'story-mini-pill' }, '6 Daily Decisions'),
+          React.createElement('span', { className: 'story-mini-pill' }, '0 → 1,000 Fans'),
+          React.createElement('span', { className: 'story-mini-pill' }, 'Browser Game')
+        ),
+        React.createElement('div', { className: 'story-heading' }, 'SnoozeBrew Café: Grow Your Neighbourhood Fans'),
+        React.createElement('div', { className: 'story-choice is-picked' }, 'Day 1 · Pick your audience & positioning hook'),
+        React.createElement('div', { className: 'story-choice' }, 'Day 3 · Choose channels & pricing psychology'),
+        React.createElement('div', { className: 'story-choice' }, 'Day 6 · Build trust & neighbourhood referral loops')
+      ),
+      React.createElement(
+        'div',
+        { className: 'inspector-pane' },
+        React.createElement('h4', null, 'Marketing Concepts'),
+        React.createElement(
+          'div',
+          { className: 'inspector-lines' },
+          React.createElement('div', { className: 'inspector-highlight' }, 'Audience, Hooks & Channels tested in playful daily choices.'),
+          React.createElement('div', { className: 'inspector-highlight' }, 'Pricing Psychology, Trust & Referral Loops.')
+        )
+      )
+    )
+  );
+}
+
+function PensionStepsMockup() {
   return React.createElement(
     'div',
     { className: 'dual-phones-stage', 'aria-hidden': 'true' },
@@ -554,8 +495,8 @@ function DualPhonesMockup() {
         'div',
         { className: 'phone-screen' },
         React.createElement('div', { className: 'phone-notch' }),
-        React.createElement('span', { className: 'phone-kicker' }, 'STAGE 1 → 3 FLOW'),
-        React.createElement('div', { className: 'phone-title' }, 'Guided Decision Engine'),
+        React.createElement('span', { className: 'phone-kicker' }, 'PENSIONSTEPS · 3 STAGES'),
+        React.createElement('div', { className: 'phone-title' }, 'Guided Preparation'),
         React.createElement(
           'div',
           { className: 'phone-step-card is-active' },
@@ -610,75 +551,6 @@ function DualPhonesMockup() {
           'Ready for print / PDF export'
         )
       )
-    )
-  );
-}
-
-function TabletMockup() {
-  return React.createElement(
-    'div',
-    { className: 'tablet-mockup', 'aria-hidden': 'true' },
-    React.createElement(
-      'div',
-      { className: 'tablet-screen' },
-      React.createElement(
-        'div',
-        { className: 'story-pane' },
-        React.createElement(
-          'div',
-          { className: 'story-badge-row' },
-          React.createElement('span', { className: 'story-mini-pill' }, 'WCAG 2.2'),
-          React.createElement('span', { className: 'story-mini-pill' }, 'Zero Timers'),
-          React.createElement('span', { className: 'story-mini-pill' }, 'Free Retries')
-        ),
-        React.createElement('div', { className: 'story-heading' }, 'Pension Quest: Evaluating Your Options'),
-        React.createElement('div', { className: 'story-choice is-picked' }, 'A. Inspect key terms before confirming next step'),
-        React.createElement('div', { className: 'story-choice' }, 'B. Compare scenario outcomes side-by-side'),
-        React.createElement('div', { className: 'story-choice' }, 'C. Revisit decision path with feedback')
-      ),
-      React.createElement(
-        'div',
-        { className: 'inspector-pane' },
-        React.createElement('h4', null, 'Document Inspector'),
-        React.createElement(
-          'div',
-          { className: 'inspector-lines' },
-          React.createElement('div', { className: 'inspector-highlight' }, 'Highlighted Term: Plain-English explanation surfaced inline.'),
-          React.createElement('div', { className: 'inspector-highlight' }, 'Constructive Loop: Immediate feedback with zero penalty.')
-        )
-      )
-    )
-  );
-}
-
-function EcosystemMockup() {
-  return React.createElement(
-    'div',
-    { className: 'ecosystem-cards', 'aria-hidden': 'true' },
-    React.createElement(
-      'div',
-      { className: 'eco-card' },
-      React.createElement('span', { className: 'eco-card-head' }, 'INTEGRATION FLOW'),
-      React.createElement('h4', null, 'Spotify × Uber API Loop'),
-      React.createElement(
-        'div',
-        { className: 'flow-steps' },
-        React.createElement('div', { className: 'flow-node' }, '1. OAuth Account Entitlement Check'),
-        React.createElement('div', { className: 'flow-arrow' }, '↓'),
-        React.createElement('div', { className: 'flow-node' }, '2. Vehicle Audio Handshake & Queue Sync'),
-        React.createElement('div', { className: 'flow-arrow' }, '↓'),
-        React.createElement('div', { className: 'flow-node' }, '3. Embedded In-Ride Playback Control')
-      )
-    ),
-    React.createElement(
-      'div',
-      { className: 'eco-card' },
-      React.createElement('span', { className: 'eco-card-head' }, 'VALUE-EXCHANGE & CO-MARKETING'),
-      React.createElement('h4', null, 'Partner Dependency Map'),
-      React.createElement('div', { className: 'eco-tradeoff-tag' }, 'Differentiated Rider Utility'),
-      React.createElement('div', { className: 'eco-tradeoff-tag' }, 'Co-Branded Launch Buzz'),
-      React.createElement('div', { className: 'eco-tradeoff-tag' }, 'Risk: Hardware & API Drift'),
-      React.createElement('div', { className: 'eco-tradeoff-tag' }, 'Mitigation: Bounded Lifecycle SLAs')
     )
   );
 }
@@ -1008,17 +880,17 @@ function ProjectsFilterHeader({ activeTrack, onSelectTrack, counts }) {
         React.createElement(
           'div',
           null,
-          React.createElement('span', { className: 'eyebrow-badge is-cherry' }, 'Selected Work · Two Tracks'),
+          React.createElement('span', { className: 'eyebrow-badge is-cherry' }, 'Selected Work · 4 Live Projects'),
           React.createElement(
             'h2',
             { id: 'projects-heading', className: 'editorial-section-title' },
-            'Partnerships & ',
-            React.createElement('em', null, 'Marketing Projects')
+            'Websites & ',
+            React.createElement('em', null, 'Interactive Projects')
           ),
           React.createElement(
             'p',
             { className: 'projects-intro-text' },
-            'Filter between Track A (Strategic Partnerships, capability frameworks, and interactive prototypes) and Track B (Marketing Teardowns and "If I Led Marketing For..." strategies).'
+            'Four independent web projects built and published across Strategic Partnerships, Marketing Strategy, and Customer Operations.'
           )
         ),
         React.createElement(
@@ -1044,39 +916,18 @@ function ProjectsFilterHeader({ activeTrack, onSelectTrack, counts }) {
   );
 }
 
-function CaseStudyBand({ project, onOpenModal, selectedEmailId, onSelectEmail }) {
+function ProjectBand({ project }) {
   const renderMockup = () => {
-    if (project.mockupType === 'browser') return React.createElement(BrowserMockup, null);
-    if (project.mockupType === 'dual-phones') return React.createElement(DualPhonesMockup, null);
-    if (project.mockupType === 'tablet') return React.createElement(TabletMockup, null);
-    if (project.mockupType === 'ecosystem') return React.createElement(EcosystemMockup, null);
-    if (project.mockupType === 'partnership-formula') {
-      return React.createElement(PartnershipEquationCard, {
-        equation: project.partnershipEquation,
-        inline: false
-      });
-    }
-    if (project.mockupType === 'teardown-card') {
-      return React.createElement(TeardownPreviewCard, { teardown: project.teardown });
-    }
-    if (project.mockupType === 'sample-email' && project.marketingStrategy) {
-      return React.createElement(SampleEmailMockup, {
-        projectId: project.id,
-        emails: project.marketingStrategy.emailSequence,
-        activeEmailId: selectedEmailId,
-        onSelectEmail
-      });
-    }
-    return React.createElement(EcosystemMockup, null);
+    if (project.mockupType === 'partnership-lab') return React.createElement(PartnershipLabMockup, null);
+    if (project.mockupType === 'marketing-lab') return React.createElement(MarketingLabMockup, null);
+    if (project.mockupType === 'snoozebrew') return React.createElement(SnoozeBrewMockup, null);
+    return React.createElement(PensionStepsMockup, null);
   };
 
   return React.createElement(
     'section',
     {
-      className:
-        'case-study-band ' +
-        project.bgClass +
-        (project.isPlaceholder ? ' is-placeholder-band' : ''),
+      className: 'case-study-band ' + project.bgClass,
       id: project.id,
       'aria-labelledby': project.id + '-title'
     },
@@ -1097,12 +948,6 @@ function CaseStudyBand({ project, onOpenModal, selectedEmailId, onSelectEmail })
             React.createElement('em', null, project.titleAccent)
           ),
           React.createElement('p', { className: 'case-context' }, project.context),
-          project.partnershipEquation && project.mockupType !== 'partnership-formula'
-            ? React.createElement(PartnershipEquationCard, {
-                equation: project.partnershipEquation,
-                inline: true
-              })
-            : null,
           React.createElement(
             'ul',
             { className: 'case-highlights' },
@@ -1111,26 +956,15 @@ function CaseStudyBand({ project, onOpenModal, selectedEmailId, onSelectEmail })
           React.createElement(
             'div',
             { className: 'case-actions' },
-            project.primaryUrl
-              ? React.createElement(
-                  'a',
-                  {
-                    href: project.primaryUrl,
-                    target: '_blank',
-                    rel: 'noopener noreferrer',
-                    className: 'pill-btn pill-btn-cherry'
-                  },
-                  project.primaryLabel
-                )
-              : null,
             React.createElement(
-              'button',
+              'a',
               {
-                type: 'button',
-                className: 'pill-btn' + (!project.primaryUrl ? ' pill-btn-cherry' : ''),
-                onClick: () => onOpenModal(project)
+                href: project.primaryUrl,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                className: 'pill-btn pill-btn-cherry'
               },
-              project.secondaryLabel
+              project.primaryLabel
             )
           )
         ),
@@ -1144,7 +978,7 @@ function CaseStudyBand({ project, onOpenModal, selectedEmailId, onSelectEmail })
   );
 }
 
-function WhereTheyMeetSection({ items, onJumpToSpotifyUber }) {
+function WhereTheyMeetSection({ items }) {
   return React.createElement(
     'section',
     { className: 'meet-section', id: 'where-they-meet', 'aria-labelledby': 'where-they-meet-heading' },
@@ -1195,99 +1029,35 @@ function WhereTheyMeetSection({ items, onJumpToSpotifyUber }) {
         React.createElement(
           'div',
           { className: 'meet-link-copy' },
-          React.createElement('strong', null, 'See this overlap in practice: Spotify × Uber'),
+          React.createElement('strong', null, 'Explore both sides in my live research sites'),
           React.createElement(
             'p',
             null,
-            'My Spotify × Uber teardown looks directly at how an integration launch paired co-branded marketing buzz with real onboarding and lifecycle retention trade-offs.'
+            'Read partnership frameworks on Partnership Lab and brand research & campaign ideas on Marketing Lab.'
           )
         ),
         React.createElement(
-          'button',
-          {
-            type: 'button',
-            className: 'pill-btn pill-btn-cherry',
-            onClick: onJumpToSpotifyUber
-          },
-          'Go to Spotify × Uber Case Study →'
-        )
-      )
-    )
-  );
-}
-
-function InteractiveBuildsSection({ builds }) {
-  return React.createElement(
-    'section',
-    { className: 'builds-section', id: 'interactive-builds', 'aria-labelledby': 'builds-heading' },
-    React.createElement(
-      'div',
-      { className: 'container' },
-      React.createElement(
-        'div',
-        { className: 'builds-header' },
-        React.createElement('span', { className: 'eyebrow-badge is-cherry' }, 'Playable Prototypes'),
-        React.createElement(
-          'h2',
-          { id: 'builds-heading', className: 'editorial-section-title' },
-          'Games & ',
-          React.createElement('em', null, 'Interactive Builds')
-        ),
-        React.createElement(
-          'p',
-          { className: 'projects-intro-text' },
-          'Hands-on web games and interactive tools built to make complex ideas easy to test. Each card uses a reusable template in src/data/projects.ts (title, description, tech used, Play link).'
-        )
-      ),
-      React.createElement(
-        'div',
-        { className: 'builds-grid' },
-        builds.map((build) =>
+          'div',
+          { className: 'case-actions' },
           React.createElement(
-            'article',
+            'a',
             {
-              key: build.id,
-              className: 'build-card' + (build.isPlaceholder ? ' is-placeholder' : '')
+              href: 'https://partnership-lab.vercel.app/',
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              className: 'pill-btn pill-btn-cherry'
             },
-            React.createElement(
-              'div',
-              null,
-              React.createElement(
-                'span',
-                { className: 'eyebrow-badge ' + (build.isPlaceholder ? 'is-mustard' : 'is-sage') },
-                build.statusTag
-              ),
-              React.createElement('h3', null, build.title),
-              React.createElement('p', null, build.description),
-              React.createElement(
-                'div',
-                { className: 'build-tech-row', 'aria-label': 'Technologies used' },
-                build.techUsed.map((tech) =>
-                  React.createElement('span', { key: tech, className: 'build-tech-pill' }, tech)
-                )
-              )
-            ),
-            build.playUrl
-              ? React.createElement(
-                  'a',
-                  {
-                    href: build.playUrl,
-                    target: '_blank',
-                    rel: 'noopener noreferrer',
-                    className: 'pill-btn pill-btn-cherry',
-                    style: { alignSelf: 'flex-start' }
-                  },
-                  build.playLabel
-                )
-              : React.createElement(
-                  'span',
-                  {
-                    className: 'pill-btn is-disabled',
-                    style: { alignSelf: 'flex-start' },
-                    'aria-disabled': 'true'
-                  },
-                  build.playLabel
-                )
+            'Partnership Lab ↗'
+          ),
+          React.createElement(
+            'a',
+            {
+              href: 'https://marketingportfolio-umber.vercel.app/',
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              className: 'pill-btn'
+            },
+            'Marketing Lab ↗'
           )
         )
       )
@@ -1460,229 +1230,14 @@ function ContactFooter({ profile }) {
   );
 }
 
-function DetailModal({ project, onClose, selectedEmailId, onSelectEmail }) {
-  if (!project) return null;
-  const modalData = project.modal;
-  const ms = project.marketingStrategy;
-  const td = project.teardown;
-
-  return React.createElement(
-    'div',
-    {
-      className: 'modal-backdrop',
-      role: 'dialog',
-      'aria-modal': 'true',
-      'aria-labelledby': 'modal-heading',
-      onClick: onClose
-    },
-    React.createElement(
-      'div',
-      { className: 'modal-panel', onClick: (e) => e.stopPropagation() },
-      React.createElement(
-        'div',
-        { className: 'modal-top' },
-        React.createElement('span', { className: 'eyebrow-badge is-cherry' }, modalData.kicker),
-        React.createElement(
-          'button',
-          {
-            type: 'button',
-            className: 'pill-btn',
-            style: { padding: '7px 14px', fontSize: '0.68rem' },
-            onClick: onClose
-          },
-          'Close ✕'
-        )
-      ),
-      React.createElement('h3', { id: 'modal-heading' }, modalData.title),
-      modalData.notice
-        ? React.createElement('div', { className: 'modal-notice' }, modalData.notice)
-        : null,
-      React.createElement('p', { style: { fontSize: '0.96rem', lineHeight: 1.65 } }, modalData.overview),
-
-      // Standard modal sections (Track A partnership projects)
-      (modalData.sections || []).map((sec) =>
-        React.createElement(
-          'div',
-          { key: sec.heading, className: 'modal-block' },
-          React.createElement('h4', null, sec.heading),
-          sec.body ? React.createElement('p', null, sec.body) : null,
-          sec.bullets
-            ? React.createElement(
-                'ul',
-                null,
-                sec.bullets.map((b, i) => React.createElement('li', { key: i }, b))
-              )
-            : null
-        )
-      ),
-
-      // Track B1 Marketing Teardown structured view
-      td
-        ? React.createElement(
-            React.Fragment,
-            null,
-            React.createElement(
-              'div',
-              { className: 'modal-block' },
-              React.createElement('h4', null, '1. Audience & Positioning'),
-              React.createElement('p', null, td.audienceAndPositioning)
-            ),
-            React.createElement(
-              'div',
-              { className: 'modal-block' },
-              React.createElement('h4', null, '2. Marketing Concepts Used'),
-              React.createElement(
-                'div',
-                { className: 'concept-chips' },
-                td.conceptsUsed.map((c) => React.createElement('span', { key: c, className: 'concept-chip' }, c))
-              )
-            ),
-            React.createElement(
-              'div',
-              { className: 'modal-block' },
-              React.createElement('h4', null, '3. Channels & Tactics'),
-              React.createElement(
-                'ul',
-                null,
-                td.channelsAndTactics.map((ch, i) => React.createElement('li', { key: i }, ch))
-              )
-            ),
-            React.createElement(
-              'div',
-              { className: 'modal-block' },
-              React.createElement('h4', null, '4. What Works & What Does Not'),
-              React.createElement(
-                'ul',
-                null,
-                React.createElement('li', null, 'Works: ' + td.whatWorks),
-                React.createElement('li', null, 'Does not work: ' + td.whatDoesnt)
-              )
-            ),
-            React.createElement(
-              'div',
-              { className: 'modal-block' },
-              React.createElement('h4', null, '5. What I Would Test'),
-              React.createElement('p', null, td.whatIdTest)
-            )
-          )
-        : null,
-
-      // Track B2 "If I Led Marketing For..." 7-Part Blueprint
-      ms
-        ? React.createElement(
-            React.Fragment,
-            null,
-            React.createElement(
-              'div',
-              { className: 'modal-block' },
-              React.createElement('h4', null, '1. Brand Snapshot & Opportunity'),
-              React.createElement('p', null, ms.brandSnapshotAndOpportunity)
-            ),
-            React.createElement(
-              'div',
-              { className: 'modal-block' },
-              React.createElement('h4', null, '2. Target Personas'),
-              React.createElement(
-                'ul',
-                null,
-                ms.targetPersonas.map((p, i) => React.createElement('li', { key: i }, p))
-              )
-            ),
-            React.createElement(
-              'div',
-              { className: 'modal-block' },
-              React.createElement('h4', null, '3. Positioning & Key Messages'),
-              React.createElement(
-                'ul',
-                null,
-                ms.positioningAndKeyMessages.map((m, i) => React.createElement('li', { key: i }, m))
-              )
-            ),
-            React.createElement(
-              'div',
-              { className: 'modal-block' },
-              React.createElement('h4', null, '4. Campaign Concept, Channel Plan & 90-Day Timeline'),
-              React.createElement('p', { style: { marginBottom: '10px' } }, ms.campaignConcept),
-              React.createElement(
-                'ul',
-                { style: { marginBottom: '12px' } },
-                ms.channelPlan.map((ch, i) => React.createElement('li', { key: i }, ch))
-              ),
-              React.createElement(
-                'div',
-                { className: 'strategy-timeline' },
-                ms.ninetyDayTimeline.map((step) =>
-                  React.createElement(
-                    'div',
-                    { key: step.phase, className: 'timeline-card' },
-                    React.createElement('strong', null, step.phase),
-                    React.createElement('p', null, step.focus)
-                  )
-                )
-              )
-            ),
-            React.createElement(
-              'div',
-              { className: 'modal-block' },
-              React.createElement('h4', null, '5. Email / CRM Sequence (Welcome, Nurture, Re-engagement)'),
-              React.createElement(SampleEmailMockup, {
-                projectId: project.id,
-                emails: ms.emailSequence,
-                activeEmailId: selectedEmailId,
-                onSelectEmail
-              })
-            ),
-            React.createElement(
-              'div',
-              { className: 'modal-block' },
-              React.createElement('h4', null, '6. KPIs & A/B Test Plan'),
-              React.createElement(
-                'div',
-                { className: 'strategy-kpi-grid', style: { marginBottom: '12px' } },
-                ms.kpis.map((k) =>
-                  React.createElement(
-                    'div',
-                    { key: k.metric, className: 'kpi-card' },
-                    React.createElement('strong', null, k.metric),
-                    React.createElement('span', null, k.role)
-                  )
-                )
-              ),
-              React.createElement(
-                'ul',
-                null,
-                ms.abTestPlan.map((test, i) => React.createElement('li', { key: i }, test))
-              )
-            ),
-            React.createElement(
-              'div',
-              { className: 'modal-block' },
-              React.createElement('h4', null, '7. Risks & Assumptions'),
-              React.createElement(
-                'ul',
-                null,
-                ms.risksAndAssumptions.map((r, i) => React.createElement('li', { key: i }, r))
-              )
-            )
-          )
-        : null
-    )
-  );
-}
-
-// --- 5. Main App Container (All hooks at top level for deterministic rendering) ---
+// --- 5. Main App Container ---
 function App() {
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [activeTrack, setActiveTrack] = React.useState('all');
-  const [activeModalProject, setActiveModalProject] = React.useState(null);
-  const [selectedEmails, setSelectedEmails] = React.useState({});
 
   React.useEffect(() => {
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setActiveModalProject(null);
-        setMenuOpen(false);
-      }
+      if (e.key === 'Escape') setMenuOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
 
@@ -1715,17 +1270,6 @@ function App() {
     handleNavigate(sectionId || 'projects');
   };
 
-  const handleSelectEmail = (projectId, emailId) => {
-    setSelectedEmails((prev) => ({ ...prev, [projectId]: emailId }));
-  };
-
-  const handleJumpToSpotifyUber = () => {
-    if (activeTrack === 'marketing') {
-      setActiveTrack('all');
-    }
-    handleNavigate('project-ecosystem-integration');
-  };
-
   const counts = {
     all: projects.length,
     partnerships: projects.filter((p) => p.track === 'partnerships').length,
@@ -1736,9 +1280,6 @@ function App() {
     activeTrack === 'all'
       ? projects
       : projects.filter((p) => p.track === activeTrack);
-
-  const partnershipProjects = visibleProjects.filter((p) => p.track === 'partnerships');
-  const marketingProjects = visibleProjects.filter((p) => p.track === 'marketing');
 
   return React.createElement(
     React.Fragment,
@@ -1771,81 +1312,15 @@ function App() {
           onSelectTrack: setActiveTrack,
           counts
         }),
-        partnershipProjects.length > 0
-          ? React.createElement(
-              React.Fragment,
-              null,
-              React.createElement(
-                'div',
-                { className: 'track-subhead-band' },
-                React.createElement(
-                  'div',
-                  { className: 'container track-subhead-inner' },
-                  React.createElement(
-                    'div',
-                    { className: 'track-subhead-title' },
-                    'Track A · ',
-                    React.createElement('em', null, 'Strategic Partnerships')
-                  ),
-                  React.createElement(
-                    'span',
-                    { className: 'track-subhead-note' },
-                    'How two companies combine capabilities to create a better outcome.'
-                  )
-                )
-              ),
-              partnershipProjects.map((proj) =>
-                React.createElement(CaseStudyBand, {
-                  key: proj.id,
-                  project: proj,
-                  onOpenModal: setActiveModalProject,
-                  selectedEmailId: selectedEmails[proj.id] || 'welcome',
-                  onSelectEmail: handleSelectEmail
-                })
-              )
-            )
-          : null,
-        marketingProjects.length > 0
-          ? React.createElement(
-              React.Fragment,
-              null,
-              React.createElement(
-                'div',
-                { className: 'track-subhead-band' },
-                React.createElement(
-                  'div',
-                  { className: 'container track-subhead-inner' },
-                  React.createElement(
-                    'div',
-                    { className: 'track-subhead-title' },
-                    'Track B · ',
-                    React.createElement('em', null, 'Marketing Strategy')
-                  ),
-                  React.createElement(
-                    'span',
-                    { className: 'track-subhead-note' },
-                    'B1 Marketing Teardowns + B2 "If I Led Marketing For..." strategies with live sample emails.'
-                  )
-                )
-              ),
-              marketingProjects.map((proj) =>
-                React.createElement(CaseStudyBand, {
-                  key: proj.id,
-                  project: proj,
-                  onOpenModal: setActiveModalProject,
-                  selectedEmailId: selectedEmails[proj.id] || 'welcome',
-                  onSelectEmail: handleSelectEmail
-                })
-              )
-            )
-          : null
+        visibleProjects.map((proj) =>
+          React.createElement(ProjectBand, {
+            key: proj.id,
+            project: proj
+          })
+        )
       ),
       React.createElement(WhereTheyMeetSection, {
-        items: whereTheyMeetItems,
-        onJumpToSpotifyUber: handleJumpToSpotifyUber
-      }),
-      React.createElement(InteractiveBuildsSection, {
-        builds: interactiveBuilds
+        items: whereTheyMeetItems
       }),
       React.createElement(SkillsAndCertifications, {
         partnershipsOps: portfolioData.skillsPartnershipsOps,
@@ -1856,12 +1331,6 @@ function App() {
     ),
     React.createElement(ContactFooter, {
       profile: portfolioData.profile
-    }),
-    React.createElement(DetailModal, {
-      project: activeModalProject,
-      onClose: () => setActiveModalProject(null),
-      selectedEmailId: activeModalProject ? selectedEmails[activeModalProject.id] || 'welcome' : 'welcome',
-      onSelectEmail: handleSelectEmail
     })
   );
 }
