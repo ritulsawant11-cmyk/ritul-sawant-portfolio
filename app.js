@@ -1,8 +1,14 @@
 /**
  * Ritul Sawant — Retro-Editorial Portfolio
- * Focus: Economics, Strategic Partnerships, Operations & AI Governance
- * Standalone Client Application
+ * Focus: Strategic Partnerships & Marketing Strategy
+ * Standalone ES Module Client Application (data sourced from ./src/data/projects.js)
  */
+
+import {
+  projects,
+  interactiveBuilds,
+  whereTheyMeetItems
+} from './src/data/projects.js?v=21';
 
 // --- 1. Minimal React-Compatible Runtime (with SVG namespace support) ---
 const React = (() => {
@@ -14,7 +20,7 @@ const React = (() => {
     const index = hookIndex++;
     if (!component.hooks[index]) {
       component.hooks[index] = {
-        state: typeof initialValue === 'function' ? initialValue() : initialValue,
+        state: typeof initialValue === 'function' ? initialValue() : initialValue
       };
     }
     const hook = component.hooks[index];
@@ -46,8 +52,8 @@ const React = (() => {
       type,
       props: {
         ...(props || {}),
-        children: children.flat().filter(c => c !== null && c !== undefined && c !== false),
-      },
+        children: children.flat().filter((c) => c !== null && c !== undefined && c !== false)
+      }
     };
   }
 
@@ -56,7 +62,7 @@ const React = (() => {
     useEffect,
     createElement,
     Fragment: 'Fragment',
-    _setCurrentComponent: (c) => { currentComponent = c; hookIndex = 0; },
+    _setCurrentComponent: (c) => { currentComponent = c; hookIndex = 0; }
   };
 })();
 
@@ -89,11 +95,11 @@ function performRender() {
     rootElement.appendChild(domNode);
   }
 
-  rootInstance.effects.forEach(eff => {
+  rootInstance.effects.forEach((eff) => {
     const cleanup = eff.callback();
     rootInstance.hooks[eff.index] = {
       deps: eff.deps,
-      cleanup: typeof cleanup === 'function' ? cleanup : null,
+      cleanup: typeof cleanup === 'function' ? cleanup : null
     };
   });
 }
@@ -108,7 +114,7 @@ function renderVNode(vnode) {
 
   if (vnode.type === 'Fragment') {
     const fragment = document.createDocumentFragment();
-    (vnode.props.children || []).forEach(child => {
+    (vnode.props.children || []).forEach((child) => {
       const childNode = renderVNode(child);
       if (childNode) fragment.appendChild(childNode);
     });
@@ -126,7 +132,7 @@ function renderVNode(vnode) {
     : document.createElement(vnode.type);
 
   if (vnode.props) {
-    Object.keys(vnode.props).forEach(key => {
+    Object.keys(vnode.props).forEach((key) => {
       if (key === 'children') return;
       const val = vnode.props[key];
       if (val === null || val === undefined || val === false) return;
@@ -149,7 +155,7 @@ function renderVNode(vnode) {
       }
     });
 
-    (vnode.props.children || []).forEach(child => {
+    (vnode.props.children || []).forEach((child) => {
       const childNode = renderVNode(child);
       if (childNode) el.appendChild(childNode);
     });
@@ -158,247 +164,119 @@ function renderVNode(vnode) {
   return el;
 }
 
-// --- 2. Portfolio Content (Economics, Strategic Partnerships, Operations & AI Governance) ---
+// --- 2. Profile, Expertise, Skills & Credentials Data ---
 const portfolioData = {
   profile: {
     name: 'Ritul Sawant',
+    heroKicker: 'RITUL SAWANT · STIRLING, SCOTLAND',
+    heroTitleLine1: 'Strategic Partnerships &',
+    heroTitleLine2: 'Marketing Strategy',
     heroTags: [
       'STRATEGIC PARTNERSHIPS',
-      'BUSINESS OPERATIONS',
-      'COMMERCIAL ANALYSIS',
+      'MARKETING STRATEGY',
+      'LIFECYCLE & EMAIL',
       'AI GOVERNANCE'
     ],
     heroSubtitle:
-      'Economics, strategic partnerships, and operational research based in Stirling, Scotland.',
-    bioHeadlinePrefix: 'Connecting ',
-    bioHeadlineAccent: 'quantitative analysis',
-    bioHeadlineSuffix: ' with front-line operations.',
+      'Early-career strategist in Stirling, Scotland. I study how two companies combine capabilities to create a better outcome—and how brands position, message, and retain the customers they serve.',
+    bioHeadlinePrefix: 'Two connected questions: ',
+    bioHeadlineAccent: 'who should partner',
+    bioHeadlineSuffix: ', and how do brands earn trust?',
     bioParagraphs: [
-      'My academic foundation combines a BA (Hons) in Economics from Parvatibai Chowgule College with an MSc in Sports Management from the University of Stirling—building quantitative rigour alongside strategic governance and stakeholder coordination.',
-      'In front-line operational leadership as a Store Manager at Domino’s, I led high-pressure shifts of up to 15 colleagues, maintained daily audit trails and cash reconciliation controls, and resolved real-time customer escalations.',
-      'Today, my independent research focuses on how modern organisations evaluate capability fit, design bounded commercial pilots, streamline complex customer journeys through interactive prototypes, and govern emerging AI systems responsibly.'
+      'I am an early-career professional based in Stirling, Scotland with a BA (Hons) in Economics (Parvatibai Chowgule College), an MSc in Sports Management (University of Stirling), and front-line corporate pensions customer service experience.',
+      'Working directly with customers taught me where unclear messaging creates friction—and leading busy store teams at Domino’s grounded me in day-to-day operations, audit discipline, and calm problem-solving.',
+      'This portfolio brings together my independent work across two tracks: evaluating strategic partnerships with structured economics, and breaking down or designing practical marketing strategies.'
     ],
-    statusPill: 'Seeking Roles in Strategic Partnerships & Partner Operations',
-    portraitUrl: 'public/assets/about-editorial.jpg?v=20',
-    basedText: 'Stirling, Scotland (Hybrid/Remote Central Scotland)',
-    focusText: 'Partner Fit & Commercial Pilots',
+    pillars: [
+      {
+        kicker: 'Pillar A · Strategic Partnerships',
+        title: 'Combining capabilities for a better outcome',
+        body: 'Evaluating capability fit, build-vs-partner trade-offs, bounded commercial pilots, and partner onboarding economics.'
+      },
+      {
+        kicker: 'Pillar B · Marketing Strategy',
+        title: 'How brands market—and how I would market for them',
+        body: 'Brand teardowns, audience segmentation, clear positioning, 90-day campaign plans, and lifecycle email sequences.'
+      }
+    ],
+    statusPill: 'Seeking Roles in Strategic Partnerships & Marketing',
+    portraitUrl: 'public/assets/about-editorial.jpg?v=21',
+    basedText: 'Stirling, Scotland (Hybrid / Remote UK)',
+    focusText: 'Strategic Partnerships & Marketing Strategy',
     email: 'ritul.sawant11@gmail.com',
     linkedInUrl: 'https://www.linkedin.com/in/ritulsawant',
     linkedInLabel: 'linkedin.com/in/ritulsawant',
     location: 'Stirling, Scotland, UK',
     cvUrl: '/ritul-sawant-cv.pdf',
-    copyright: '© 2026 Ritul Sawant · Independent Research & Strategic Operations'
+    copyright: '© 2026 Ritul Sawant · Strategic Partnerships & Marketing Strategy'
   },
 
   expertiseAreas: [
     {
       num: '01',
       title: 'Strategic Partnership Frameworks',
-      description: 'Empirical capability fit scoring, build-vs-partner trade-offs, and structured 6-month commercial pilot design.',
-      targetId: 'project-partnership-lab'
+      description:
+        'Capability fit scoring, build-vs-partner trade-offs, Company A + Company B value mapping, and bounded 6-month commercial pilots.',
+      targetId: 'project-partnership-lab',
+      targetTrack: 'partnerships',
+      ctaLabel: 'Explore Partnerships →'
     },
     {
       num: '02',
-      title: 'Operations & Process Optimization',
-      description: 'Translating multi-stage customer procedures into structured decision trees, audit trails, and escalation-ready checklists.',
-      targetId: 'project-decision-engine'
+      title: 'Marketing Strategy & Campaign Planning',
+      description:
+        'Brand teardowns, audience segmentation, positioning, 90-day channel plans, and practical experiments grounded in clear KPIs.',
+      targetId: 'project-marketing-decathlon',
+      targetTrack: 'marketing',
+      ctaLabel: 'Explore Marketing →'
     },
     {
       num: '03',
-      title: 'Interactive Web Apps & Prototypes',
-      description: 'Accessible React, TypeScript, and Vite front-end prototypes replacing static guides with interactive workflows.',
-      targetId: 'project-learning-storybook'
+      title: 'Email & Customer Lifecycle Marketing',
+      description:
+        'Plain-English welcome, nurture, and re-engagement sequences built around customer questions, preference control, and A/B testing.',
+      targetId: 'project-marketing-decathlon',
+      targetTrack: 'marketing',
+      ctaLabel: 'See Sample Emails →'
     },
     {
       num: '04',
-      title: 'AI Governance & Technology Policy',
-      description: 'Algorithmic accountability, ecosystem API dependencies, and executive risk frameworks informed by Oxford & Michigan coursework.',
-      targetId: 'project-ecosystem-integration'
+      title: 'AI Governance & Responsible Technology',
+      description:
+        'Algorithmic accountability, API dependency risks, and governance controls informed by Oxford Saïd and University of Michigan coursework.',
+      targetId: 'credentials',
+      targetTrack: null,
+      ctaLabel: 'View Credentials →'
     }
   ],
 
-  projects: [
-    {
-      id: 'project-partnership-lab',
-      bgClass: 'bg-cream',
-      badgeClass: 'is-cherry',
-      badge: 'RESEARCH PLATFORM · STRATEGIC PARTNERSHIPS',
-      titlePrefix: 'Partnership Lab: Strategic Capability & ',
-      titleAccent: 'Commercial Pilot Evaluation',
-      context:
-        'Designed an empirical evaluation framework to eliminate vague corporate partnership rhetoric and rigorously assess capability fit, build-vs-partner trade-offs, and commercial pilot economics.',
-      highlights: [
-        '7-step empirical partner assessment methodology.',
-        'Multi-criteria scoring matrix and capability mapping.',
-        '6-month commercial trial blueprint and onboarding economics.'
-      ],
-      primaryLabel: 'Visit Platform ↗',
-      primaryUrl: 'https://partnership-lab.vercel.app/#/',
-      secondaryLabel: 'View Methodology',
-      mockupType: 'browser',
-      modal: {
-        kicker: 'METHODOLOGY · PARTNERSHIP LAB',
-        title: '7-Step Empirical Partner Assessment Framework',
-        overview:
-          'Partnership Lab separates commercial substance from press-release hype by evaluating every proposed alliance through repeatable economic, operational, and governance criteria.',
-        sections: [
-          {
-            heading: 'Scoring Dimensions',
-            bullets: [
-              'Audience & Distribution Overlap — verifying where customers naturally encounter the joint offer.',
-              'Build-vs-Partner Economics — comparing internal engineering timelines against partner integration costs.',
-              'Governance & Operational Readiness — data consent clarity, SLA ownership, and exit terms.'
-            ]
-          },
-          {
-            heading: '6-Month Commercial Trial Blueprint',
-            bullets: [
-              'Months 1–2: Bounded scope agreement, consent architecture, and baseline metrics.',
-              'Months 3–4: Controlled opt-in cohort rollout with weekly activation and friction reviews.',
-              'Months 5–6: Commercial go / no-go decision gate grounded in cohort retention and cost-to-serve.'
-            ]
-          }
-        ]
-      }
-    },
-    {
-      id: 'project-decision-engine',
-      bgClass: 'bg-lavender',
-      badgeClass: 'is-mustard',
-      badge: 'INTERACTIVE APPLICATION · REACT & TYPESCRIPT',
-      titlePrefix: 'Front-Line Guidance & ',
-      titleAccent: 'Customer Journey Decision Engine',
-      context:
-        'Created accessible prototype web applications to streamline complex procedural preparation, guide users through multi-stage decision trees, and reduce customer escalation times.',
-      highlights: [
-        'Built using React, TypeScript, and Vite.',
-        '3-stage interactive guidance engine (Situation → Evaluation → Action Plan).',
-        'Print-ready checklist generator for enquiry preparation.'
-      ],
-      primaryLabel: 'Launch Prototype ↗',
-      primaryUrl: '/pension-steps/',
-      secondaryLabel: 'Read System Architecture',
-      mockupType: 'dual-phones',
-      reversed: true,
-      modal: {
-        kicker: 'SYSTEM ARCHITECTURE · DECISION ENGINE',
-        title: '3-Stage Guided Preparation Architecture',
-        overview:
-          'Designed to turn multi-step administrative enquiries into a calm, self-paced preparation flow so customers arrive with the right documents and questions on the first contact.',
-        sections: [
-          {
-            heading: 'State & Flow Architecture',
-            bullets: [
-              'Stage 1 (Situation): Structured intake filtering user intent without exposing overwhelming forms.',
-              'Stage 2 (Evaluation): Rule-driven branching logic surfacing required documents and common edge cases.',
-              'Stage 3 (Action Plan): Dynamic print-ready checklist with dedicated print CSS rules and local state persistence.'
-            ]
-          },
-          {
-            heading: 'Operational Impact Focus',
-            bullets: [
-              'Reduces repeat back-and-forth by highlighting missing references before outreach.',
-              'Zero backend data collection—runs entirely client-side for privacy by design.'
-            ]
-          }
-        ]
-      }
-    },
-    {
-      id: 'project-learning-storybook',
-      bgClass: 'bg-sage',
-      badgeClass: 'is-cherry',
-      badge: 'EDUCATIONAL PROTOTYPE · GAMIFIED UX',
-      titlePrefix: 'Branching Scenario & ',
-      titleAccent: 'Process Education Prototype',
-      context:
-        'Replaced dense, jargon-filled procedural booklets with an engaging, interactive narrative engine featuring zero timers, unpunished retries, and document inspection.',
-      highlights: [
-        'Accessible front-end design meeting WCAG 2.2 standards.',
-        'Interactive document inspection engine and simulated user journeys.',
-        'Branching decision architecture with constructive feedback loops.'
-      ],
-      primaryLabel: 'Play Prototype ↗',
-      primaryUrl: '/pension-quest/',
-      secondaryLabel: 'View Design Rationale',
-      mockupType: 'tablet',
-      modal: {
-        kicker: 'DESIGN RATIONALE · LEARNING STORYBOOK',
-        title: 'Low-Anxiety Scenario Design & WCAG 2.2 Accessibility',
-        overview:
-          'Traditional procedural guides fail because readers skim static walls of text. This prototype applies narrative branching and interactive document inspection to build practical confidence.',
-        sections: [
-          {
-            heading: 'Core UX Principles',
-            bullets: [
-              'Zero countdown timers and free retries remove anxiety so learners explore trade-offs honestly.',
-              'Interactive document inspector highlights key fields in context instead of abstract glossary definitions.',
-              'Keyboard-navigable controls, visible focus rings, and clear contrast throughout.'
-            ]
-          }
-        ]
-      }
-    },
-    {
-      id: 'project-ecosystem-integration',
-      bgClass: 'bg-blush',
-      badgeClass: 'is-lavender',
-      badge: 'COMMERCIAL CASE STUDY · API INTEGRATION',
-      titlePrefix: 'Embedded Experience & ',
-      titleAccent: 'Cross-Platform Value Mechanics',
-      context:
-        'Strategic review of the Spotify × Uber embedded integration—examining how API-linked product experiences build differentiated utility, shared brand equity, and manage technical partner dependencies.',
-      highlights: [
-        'API entitlement structures across premium subscription tiers.',
-        'Onboarding friction analysis from account linking to in-ride playback.',
-        'Mutual dependency trade-offs, hardware constraints, and lifecycle governance.'
-      ],
-      primaryLabel: null,
-      primaryUrl: null,
-      secondaryLabel: 'Read Integration Analysis',
-      mockupType: 'ecosystem',
-      reversed: true,
-      modal: {
-        kicker: 'COMMERCIAL ANALYSIS · SPOTIFY × UBER',
-        title: 'Embedded API Partnerships & Dependency Trade-Offs',
-        overview:
-          'An independent analytical teardown examining why embedded cross-platform integrations delight users on launch—and what operational conditions determine whether they endure.',
-        sections: [
-          {
-            heading: 'Value Exchange & Friction Map',
-            bullets: [
-              'Spotify gained high-intent contextual discovery and a tangible perk reinforcing Premium retention.',
-              'Uber differentiated rider experience without building an in-house media catalogue.',
-              'Friction points: multi-step OAuth account linking, driver hardware/AUX variability, and maintenance cost across two independent release cycles.'
-            ]
-          },
-          {
-            heading: 'Strategic Takeaways for Partner Operations',
-            bullets: [
-              'Define minimum viable reliability standards across third-party environments before scaling.',
-              'Align sunsetting and API-versioning governance upfront so partner deprecation protects brand trust.'
-            ]
-          }
-        ]
-      }
-    }
-  ],
-
-  skillsStrategic: [
+  skillsPartnershipsOps: [
     'Partner Fit Evaluation',
     'Build-vs-Partner Economics',
+    'Co-Marketing & Launch Planning',
     'Customer Journey Mapping',
-    'Operational Audit Trails',
+    'Operations & Audit Trails (Supporting)',
     'Stakeholder Management',
     'Team Supervision'
   ],
 
+  skillsMarketing: [
+    'Campaign Planning',
+    'Audience Segmentation',
+    'Copywriting',
+    'Email Marketing',
+    'A/B Testing',
+    'Marketing Analytics',
+    'Positioning & Messaging'
+  ],
+
   skillsTechnical: [
-    'Microsoft Excel (Advanced modeling, VLOOKUP/XLOOKUP)',
-    'React & TypeScript fundamentals',
-    'APIs & System Integration concepts',
-    'Vercel',
-    'Git'
+    { label: 'Microsoft Excel (Modeling, VLOOKUP/XLOOKUP)', learning: false },
+    { label: 'React & TypeScript fundamentals', learning: false },
+    { label: 'APIs & System Integration concepts', learning: false },
+    { label: 'Vercel & Git', learning: false },
+    { label: 'Power BI (Learning)', learning: true },
+    { label: 'SQL (Learning)', learning: true }
   ],
 
   certifications: [
@@ -440,7 +318,163 @@ const portfolioData = {
   ]
 };
 
-// --- 3. Layered Device Mockup Components ---
+// --- 3. Reusable Visual & Interactive Components ---
+function PartnershipEquationCard({ equation, inline }) {
+  if (!equation) return null;
+  return React.createElement(
+    'div',
+    { className: 'equation-card' + (inline ? ' is-inline' : '') },
+    React.createElement('span', { className: 'equation-label' }, 'Partnership Formula · Company A + Company B → Outcome'),
+    React.createElement(
+      'div',
+      { className: 'equation-grid' },
+      React.createElement(
+        'div',
+        { className: 'equation-node' },
+        React.createElement('small', null, 'Company A'),
+        React.createElement('strong', null, equation.companyA),
+        React.createElement('span', null, equation.companyARole)
+      ),
+      React.createElement('div', { className: 'equation-op', 'aria-hidden': 'true' }, '+'),
+      React.createElement(
+        'div',
+        { className: 'equation-node' },
+        React.createElement('small', null, 'Company B'),
+        React.createElement('strong', null, equation.companyB),
+        React.createElement('span', null, equation.companyBRole)
+      )
+    ),
+    React.createElement(
+      'div',
+      { className: 'equation-outcome' },
+      React.createElement('small', null, '→ Joint Outcome'),
+      React.createElement('p', null, equation.outcome)
+    )
+  );
+}
+
+function SampleEmailMockup({ projectId, emails, activeEmailId, onSelectEmail }) {
+  if (!emails || !emails.length) return null;
+  const current = emails.find((em) => em.id === activeEmailId) || emails[0];
+
+  return React.createElement(
+    'div',
+    {
+      className: 'email-mockup',
+      role: 'region',
+      'aria-label': 'Sample email mock-up'
+    },
+    React.createElement(
+      'div',
+      { className: 'email-chrome' },
+      React.createElement('span', { className: 'email-chrome-title' }, 'Sample Email Mock-Up'),
+      React.createElement(
+        'div',
+        { className: 'email-stage-tabs', role: 'tablist', 'aria-label': 'Email sequence stage' },
+        emails.map((em) => {
+          const isActive = em.id === current.id;
+          return React.createElement(
+            'button',
+            {
+              key: em.id,
+              type: 'button',
+              role: 'tab',
+              'aria-selected': isActive ? 'true' : 'false',
+              className: 'email-stage-tab' + (isActive ? ' is-active' : ''),
+              onClick: () => onSelectEmail(projectId, em.id)
+            },
+            em.stageLabel
+          );
+        })
+      )
+    ),
+    React.createElement(
+      'div',
+      { className: 'email-meta-bar' },
+      React.createElement(
+        'div',
+        { className: 'email-meta-line' },
+        React.createElement('span', { className: 'email-meta-key' }, 'From'),
+        React.createElement('span', { className: 'email-meta-val' }, current.fromName)
+      ),
+      React.createElement(
+        'div',
+        { className: 'email-meta-line' },
+        React.createElement('span', { className: 'email-meta-key' }, 'Subject'),
+        React.createElement('span', { className: 'email-meta-val is-subject' }, current.subjectLine)
+      ),
+      React.createElement(
+        'div',
+        { className: 'email-meta-line' },
+        React.createElement('span', { className: 'email-meta-key' }, 'Preview'),
+        React.createElement('span', { className: 'email-meta-val is-preview' }, current.previewText)
+      )
+    ),
+    React.createElement(
+      'div',
+      { className: 'email-canvas' },
+      React.createElement('span', { className: 'email-timing-tag' }, current.sendTiming),
+      React.createElement('p', { className: 'email-greeting' }, current.greeting),
+      current.bodyParagraphs.map((para, idx) =>
+        React.createElement('p', { key: idx, className: 'email-body-p' }, para)
+      ),
+      React.createElement('span', { className: 'email-cta-btn' }, current.ctaLabel),
+      current.ctaNote
+        ? React.createElement('p', { className: 'email-footnote' }, current.ctaNote)
+        : null
+    )
+  );
+}
+
+function TeardownPreviewCard({ teardown }) {
+  if (!teardown) return null;
+  return React.createElement(
+    'div',
+    { className: 'teardown-preview' },
+    React.createElement(
+      'div',
+      { className: 'teardown-preview-head' },
+      React.createElement('strong', null, 'Teardown Scorecard'),
+      React.createElement('span', { className: 'eyebrow-badge is-mustard' }, 'B1 Template')
+    ),
+    React.createElement(
+      'div',
+      { className: 'concept-chips', 'aria-label': 'Marketing concepts covered' },
+      teardown.conceptsUsed.map((concept) =>
+        React.createElement('span', { key: concept, className: 'concept-chip' }, concept)
+      )
+    ),
+    React.createElement(
+      'div',
+      { className: 'teardown-mini-block' },
+      React.createElement('small', null, 'Audience & Positioning'),
+      React.createElement('p', null, teardown.audienceAndPositioning)
+    ),
+    React.createElement(
+      'div',
+      { className: 'teardown-split' },
+      React.createElement(
+        'div',
+        { className: 'teardown-mini-block' },
+        React.createElement('small', null, 'What Works'),
+        React.createElement('p', null, teardown.whatWorks)
+      ),
+      React.createElement(
+        'div',
+        { className: 'teardown-mini-block' },
+        React.createElement('small', null, 'What Does Not'),
+        React.createElement('p', null, teardown.whatDoesnt)
+      )
+    ),
+    React.createElement(
+      'div',
+      { className: 'teardown-mini-block' },
+      React.createElement('small', null, 'What I Would Test'),
+      React.createElement('p', null, teardown.whatIdTest)
+    )
+  );
+}
+
 function BrowserMockup() {
   return React.createElement(
     'div',
@@ -526,7 +560,7 @@ function DualPhonesMockup() {
           'div',
           { className: 'phone-step-card is-active' },
           React.createElement('strong', null, '01 · Situation'),
-          'Identify enquiry type & operational context'
+          'Identify enquiry type & customer context'
         ),
         React.createElement(
           'div',
@@ -597,7 +631,7 @@ function TabletMockup() {
           React.createElement('span', { className: 'story-mini-pill' }, 'Zero Timers'),
           React.createElement('span', { className: 'story-mini-pill' }, 'Free Retries')
         ),
-        React.createElement('div', { className: 'story-heading' }, 'Chapter 02: Evaluating Your Options'),
+        React.createElement('div', { className: 'story-heading' }, 'Pension Quest: Evaluating Your Options'),
         React.createElement('div', { className: 'story-choice is-picked' }, 'A. Inspect key terms before confirming next step'),
         React.createElement('div', { className: 'story-choice' }, 'B. Compare scenario outcomes side-by-side'),
         React.createElement('div', { className: 'story-choice' }, 'C. Revisit decision path with feedback')
@@ -639,10 +673,10 @@ function EcosystemMockup() {
     React.createElement(
       'div',
       { className: 'eco-card' },
-      React.createElement('span', { className: 'eco-card-head' }, 'VALUE-EXCHANGE & RISKS'),
+      React.createElement('span', { className: 'eco-card-head' }, 'VALUE-EXCHANGE & CO-MARKETING'),
       React.createElement('h4', null, 'Partner Dependency Map'),
       React.createElement('div', { className: 'eco-tradeoff-tag' }, 'Differentiated Rider Utility'),
-      React.createElement('div', { className: 'eco-tradeoff-tag' }, 'Shared Premium Brand Equity'),
+      React.createElement('div', { className: 'eco-tradeoff-tag' }, 'Co-Branded Launch Buzz'),
       React.createElement('div', { className: 'eco-tradeoff-tag' }, 'Risk: Hardware & API Drift'),
       React.createElement('div', { className: 'eco-tradeoff-tag' }, 'Mitigation: Bounded Lifecycle SLAs')
     )
@@ -650,9 +684,7 @@ function EcosystemMockup() {
 }
 
 // --- 4. Page Sections ---
-function Header({ onNavigate }) {
-  const [menuOpen, setMenuOpen] = React.useState(false);
-
+function Header({ menuOpen, onToggleMenu, onNavigate }) {
   const navItems = [
     { label: 'About', id: 'about' },
     { label: 'Expertise', id: 'expertise' },
@@ -663,7 +695,7 @@ function Header({ onNavigate }) {
 
   const handleClick = (e, id) => {
     e.preventDefault();
-    setMenuOpen(false);
+    onToggleMenu(false);
     onNavigate(id);
   };
 
@@ -725,7 +757,7 @@ function Header({ onNavigate }) {
               type: 'button',
               className: 'mobile-menu-btn',
               'aria-expanded': menuOpen ? 'true' : 'false',
-              onClick: () => setMenuOpen(!menuOpen)
+              onClick: () => onToggleMenu(!menuOpen)
             },
             menuOpen ? 'Close' : 'Menu'
           )
@@ -763,19 +795,19 @@ function Header({ onNavigate }) {
   );
 }
 
-function HeroCover({ profile, onNavigate }) {
+function HeroCover({ profile, onExploreTrack }) {
   return React.createElement(
     'section',
     { className: 'hero-cover', id: 'top', 'aria-labelledby': 'hero-title' },
     React.createElement(
       'div',
       { className: 'container hero-inner' },
-      React.createElement('span', { className: 'hero-kicker-name' }, 'STIRLING, SCOTLAND · 2026 EDITION'),
+      React.createElement('span', { className: 'hero-kicker-name' }, profile.heroKicker),
       React.createElement(
         'h1',
         { id: 'hero-title', className: 'hero-display-title' },
-        'RITUL SAWANT',
-        React.createElement('span', { className: 'serif-italic' }, 'PORTFOLIO')
+        profile.heroTitleLine1,
+        React.createElement('span', { className: 'serif-italic' }, profile.heroTitleLine2)
       ),
       React.createElement(
         'div',
@@ -794,28 +826,22 @@ function HeroCover({ profile, onNavigate }) {
         'div',
         { className: 'hero-cta-row' },
         React.createElement(
-          'a',
+          'button',
           {
-            href: '#projects',
+            type: 'button',
             className: 'pill-btn pill-btn-cream',
-            onClick: (e) => {
-              e.preventDefault();
-              onNavigate('projects');
-            }
+            onClick: () => onExploreTrack('partnerships', 'projects')
           },
-          'Explore Case Studies ↓'
+          'Explore Partnerships ↓'
         ),
         React.createElement(
-          'a',
+          'button',
           {
-            href: '#contact',
+            type: 'button',
             className: 'pill-btn pill-btn-cream-outline',
-            onClick: (e) => {
-              e.preventDefault();
-              onNavigate('contact');
-            }
+            onClick: () => onExploreTrack('marketing', 'projects')
           },
-          'Get in Touch →'
+          'Explore Marketing ↓'
         )
       )
     )
@@ -835,7 +861,7 @@ function ExecutiveBio({ profile }) {
         React.createElement(
           'div',
           null,
-          React.createElement('span', { className: 'eyebrow-badge is-cherry' }, 'Executive Bio'),
+          React.createElement('span', { className: 'eyebrow-badge is-cherry' }, 'About · Two Pillars'),
           React.createElement(
             'h2',
             { id: 'bio-heading', className: 'editorial-section-title' },
@@ -847,6 +873,19 @@ function ExecutiveBio({ profile }) {
             'div',
             { className: 'bio-copy' },
             profile.bioParagraphs.map((para, i) => React.createElement('p', { key: i }, para))
+          ),
+          React.createElement(
+            'div',
+            { className: 'pillars-grid', 'aria-label': 'Two focus pillars' },
+            profile.pillars.map((pillar) =>
+              React.createElement(
+                'article',
+                { key: pillar.kicker, className: 'pillar-card' },
+                React.createElement('span', { className: 'pillar-kicker' }, pillar.kicker),
+                React.createElement('h3', null, pillar.title),
+                React.createElement('p', null, pillar.body)
+              )
+            )
           ),
           React.createElement(
             'div',
@@ -866,7 +905,7 @@ function ExecutiveBio({ profile }) {
               { className: 'portrait-photo-wrap' },
               React.createElement('img', {
                 src: profile.portraitUrl,
-                alt: 'Editorial desk workspace representing strategic research and analysis'
+                alt: 'Editorial desk workspace representing strategic partnership and marketing research'
               })
             )
           ),
@@ -892,7 +931,7 @@ function ExecutiveBio({ profile }) {
   );
 }
 
-function ExpertiseHub({ areas, onNavigate }) {
+function ExpertiseHub({ areas, onExploreTrack, onNavigate }) {
   return React.createElement(
     'section',
     { className: 'expertise-section', id: 'expertise', 'aria-labelledby': 'expertise-heading' },
@@ -911,7 +950,7 @@ function ExpertiseHub({ areas, onNavigate }) {
         React.createElement(
           'p',
           { className: 'expertise-subtitle' },
-          'Four intersecting disciplines bridging empirical strategy, operational execution, and responsible technology.'
+          'Four core areas across partnerships, marketing, lifecycle email, and AI governance—supported by front-line operations experience.'
         )
       ),
       React.createElement(
@@ -929,16 +968,19 @@ function ExpertiseHub({ areas, onNavigate }) {
               React.createElement('p', null, area.description)
             ),
             React.createElement(
-              'a',
+              'button',
               {
-                href: '#' + area.targetId,
+                type: 'button',
                 className: 'pill-btn',
-                onClick: (e) => {
-                  e.preventDefault();
-                  onNavigate(area.targetId);
+                onClick: () => {
+                  if (area.targetTrack) {
+                    onExploreTrack(area.targetTrack, area.targetId);
+                  } else {
+                    onNavigate(area.targetId);
+                  }
                 }
               },
-              'Explore Projects →'
+              area.ctaLabel
             )
           )
         )
@@ -947,17 +989,97 @@ function ExpertiseHub({ areas, onNavigate }) {
   );
 }
 
-function CaseStudyBand({ project, onOpenModal }) {
+function ProjectsFilterHeader({ activeTrack, onSelectTrack, counts }) {
+  const filters = [
+    { id: 'all', label: 'All', count: counts.all },
+    { id: 'partnerships', label: 'Partnerships', count: counts.partnerships },
+    { id: 'marketing', label: 'Marketing', count: counts.marketing }
+  ];
+
+  return React.createElement(
+    'div',
+    { className: 'projects-header-band' },
+    React.createElement(
+      'div',
+      { className: 'container' },
+      React.createElement(
+        'div',
+        { className: 'projects-header-row' },
+        React.createElement(
+          'div',
+          null,
+          React.createElement('span', { className: 'eyebrow-badge is-cherry' }, 'Selected Work · Two Tracks'),
+          React.createElement(
+            'h2',
+            { id: 'projects-heading', className: 'editorial-section-title' },
+            'Partnerships & ',
+            React.createElement('em', null, 'Marketing Projects')
+          ),
+          React.createElement(
+            'p',
+            { className: 'projects-intro-text' },
+            'Filter between Track A (Strategic Partnerships, capability frameworks, and interactive prototypes) and Track B (Marketing Teardowns and "If I Led Marketing For..." strategies).'
+          )
+        ),
+        React.createElement(
+          'div',
+          { className: 'filter-bar', role: 'group', 'aria-label': 'Filter projects by track' },
+          filters.map((f) =>
+            React.createElement(
+              'button',
+              {
+                key: f.id,
+                type: 'button',
+                className: 'filter-pill' + (activeTrack === f.id ? ' is-active' : ''),
+                'aria-pressed': activeTrack === f.id ? 'true' : 'false',
+                onClick: () => onSelectTrack(f.id)
+              },
+              f.label,
+              React.createElement('span', { className: 'filter-count' }, '(' + f.count + ')')
+            )
+          )
+        )
+      )
+    )
+  );
+}
+
+function CaseStudyBand({ project, onOpenModal, selectedEmailId, onSelectEmail }) {
   const renderMockup = () => {
     if (project.mockupType === 'browser') return React.createElement(BrowserMockup, null);
     if (project.mockupType === 'dual-phones') return React.createElement(DualPhonesMockup, null);
     if (project.mockupType === 'tablet') return React.createElement(TabletMockup, null);
+    if (project.mockupType === 'ecosystem') return React.createElement(EcosystemMockup, null);
+    if (project.mockupType === 'partnership-formula') {
+      return React.createElement(PartnershipEquationCard, {
+        equation: project.partnershipEquation,
+        inline: false
+      });
+    }
+    if (project.mockupType === 'teardown-card') {
+      return React.createElement(TeardownPreviewCard, { teardown: project.teardown });
+    }
+    if (project.mockupType === 'sample-email' && project.marketingStrategy) {
+      return React.createElement(SampleEmailMockup, {
+        projectId: project.id,
+        emails: project.marketingStrategy.emailSequence,
+        activeEmailId: selectedEmailId,
+        onSelectEmail
+      });
+    }
     return React.createElement(EcosystemMockup, null);
   };
 
   return React.createElement(
     'section',
-    { className: 'case-study-band ' + project.bgClass, id: project.id, 'aria-labelledby': project.id + '-title' },
+    {
+      className:
+        'case-study-band ' +
+        project.bgClass +
+        (project.isPlaceholder ? ' is-placeholder-band' : ''),
+      id: project.id,
+      'aria-labelledby': project.id + '-title'
+    },
     React.createElement(
       'div',
       { className: 'container' },
@@ -969,12 +1091,18 @@ function CaseStudyBand({ project, onOpenModal }) {
           { className: 'case-content' },
           React.createElement('span', { className: 'eyebrow-badge ' + project.badgeClass }, project.badge),
           React.createElement(
-            'h2',
+            'h3',
             { id: project.id + '-title', className: 'case-title' },
             project.titlePrefix,
             React.createElement('em', null, project.titleAccent)
           ),
           React.createElement('p', { className: 'case-context' }, project.context),
+          project.partnershipEquation && project.mockupType !== 'partnership-formula'
+            ? React.createElement(PartnershipEquationCard, {
+                equation: project.partnershipEquation,
+                inline: true
+              })
+            : null,
           React.createElement(
             'ul',
             { className: 'case-highlights' },
@@ -999,8 +1127,8 @@ function CaseStudyBand({ project, onOpenModal }) {
               'button',
               {
                 type: 'button',
-                className: 'pill-btn',
-                onClick: () => onOpenModal(project.modal)
+                className: 'pill-btn' + (!project.primaryUrl ? ' pill-btn-cherry' : ''),
+                onClick: () => onOpenModal(project)
               },
               project.secondaryLabel
             )
@@ -1016,7 +1144,158 @@ function CaseStudyBand({ project, onOpenModal }) {
   );
 }
 
-function SkillsAndCertifications({ strategic, technical, certs }) {
+function WhereTheyMeetSection({ items, onJumpToSpotifyUber }) {
+  return React.createElement(
+    'section',
+    { className: 'meet-section', id: 'where-they-meet', 'aria-labelledby': 'where-they-meet-heading' },
+    React.createElement(
+      'div',
+      { className: 'container' },
+      React.createElement(
+        'div',
+        { className: 'meet-header' },
+        React.createElement(
+          'div',
+          null,
+          React.createElement('span', { className: 'eyebrow-badge is-cherry' }, 'The Overlap'),
+          React.createElement(
+            'h2',
+            { id: 'where-they-meet-heading', className: 'editorial-section-title' },
+            'Where Partnerships & ',
+            React.createElement('em', null, 'Marketing Meet')
+          )
+        ),
+        React.createElement(
+          'p',
+          { className: 'projects-intro-text' },
+          'A partnership without marketing stays hidden in a press release. Marketing without strong partners pays full price for every new customer.'
+        )
+      ),
+      React.createElement(
+        'div',
+        { className: 'meet-grid' },
+        items.map((item) =>
+          React.createElement(
+            'article',
+            { key: item.num, className: 'meet-card' },
+            React.createElement(
+              'div',
+              null,
+              React.createElement('div', { className: 'meet-num' }, item.num),
+              React.createElement('h3', null, item.title),
+              React.createElement('p', null, item.description)
+            ),
+            React.createElement('span', { className: 'eyebrow-badge is-mustard' }, item.exampleTag)
+          )
+        )
+      ),
+      React.createElement(
+        'div',
+        { className: 'meet-link-banner' },
+        React.createElement(
+          'div',
+          { className: 'meet-link-copy' },
+          React.createElement('strong', null, 'See this overlap in practice: Spotify × Uber'),
+          React.createElement(
+            'p',
+            null,
+            'My Spotify × Uber teardown looks directly at how an integration launch paired co-branded marketing buzz with real onboarding and lifecycle retention trade-offs.'
+          )
+        ),
+        React.createElement(
+          'button',
+          {
+            type: 'button',
+            className: 'pill-btn pill-btn-cherry',
+            onClick: onJumpToSpotifyUber
+          },
+          'Go to Spotify × Uber Case Study →'
+        )
+      )
+    )
+  );
+}
+
+function InteractiveBuildsSection({ builds }) {
+  return React.createElement(
+    'section',
+    { className: 'builds-section', id: 'interactive-builds', 'aria-labelledby': 'builds-heading' },
+    React.createElement(
+      'div',
+      { className: 'container' },
+      React.createElement(
+        'div',
+        { className: 'builds-header' },
+        React.createElement('span', { className: 'eyebrow-badge is-cherry' }, 'Playable Prototypes'),
+        React.createElement(
+          'h2',
+          { id: 'builds-heading', className: 'editorial-section-title' },
+          'Games & ',
+          React.createElement('em', null, 'Interactive Builds')
+        ),
+        React.createElement(
+          'p',
+          { className: 'projects-intro-text' },
+          'Hands-on web games and interactive tools built to make complex ideas easy to test. Each card uses a reusable template in src/data/projects.ts (title, description, tech used, Play link).'
+        )
+      ),
+      React.createElement(
+        'div',
+        { className: 'builds-grid' },
+        builds.map((build) =>
+          React.createElement(
+            'article',
+            {
+              key: build.id,
+              className: 'build-card' + (build.isPlaceholder ? ' is-placeholder' : '')
+            },
+            React.createElement(
+              'div',
+              null,
+              React.createElement(
+                'span',
+                { className: 'eyebrow-badge ' + (build.isPlaceholder ? 'is-mustard' : 'is-sage') },
+                build.statusTag
+              ),
+              React.createElement('h3', null, build.title),
+              React.createElement('p', null, build.description),
+              React.createElement(
+                'div',
+                { className: 'build-tech-row', 'aria-label': 'Technologies used' },
+                build.techUsed.map((tech) =>
+                  React.createElement('span', { key: tech, className: 'build-tech-pill' }, tech)
+                )
+              )
+            ),
+            build.playUrl
+              ? React.createElement(
+                  'a',
+                  {
+                    href: build.playUrl,
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                    className: 'pill-btn pill-btn-cherry',
+                    style: { alignSelf: 'flex-start' }
+                  },
+                  build.playLabel
+                )
+              : React.createElement(
+                  'span',
+                  {
+                    className: 'pill-btn is-disabled',
+                    style: { alignSelf: 'flex-start' },
+                    'aria-disabled': 'true'
+                  },
+                  build.playLabel
+                )
+          )
+        )
+      )
+    )
+  );
+}
+
+function SkillsAndCertifications({ partnershipsOps, marketing, technical, certs }) {
   return React.createElement(
     'section',
     { className: 'credentials-section', id: 'credentials', 'aria-labelledby': 'credentials-heading' },
@@ -1031,32 +1310,49 @@ function SkillsAndCertifications({ strategic, technical, certs }) {
           'h2',
           { id: 'credentials-heading', className: 'editorial-section-title' },
           'Skills, Tooling & ',
-          React.createElement('em', null, 'Executive Education')
+          React.createElement('em', null, 'Credentials')
         )
       ),
       React.createElement(
         'div',
-        { className: 'skills-two-col' },
+        { className: 'skills-three-col' },
         React.createElement(
           'article',
           { className: 'editorial-card' },
-          React.createElement('span', { className: 'eyebrow-badge is-cherry' }, 'Strategy & Operations'),
-          React.createElement('h3', null, 'Strategic & Operational Analysis'),
+          React.createElement('span', { className: 'eyebrow-badge is-cherry' }, 'Pillar A · Supporting Ops'),
+          React.createElement('h3', null, 'Partnerships & Operations'),
           React.createElement(
             'div',
             { className: 'skill-pills-wrap' },
-            strategic.map((s) => React.createElement('span', { key: s, className: 'skill-pill' }, s))
+            partnershipsOps.map((s) => React.createElement('span', { key: s, className: 'skill-pill' }, s))
           )
         ),
         React.createElement(
           'article',
           { className: 'editorial-card' },
-          React.createElement('span', { className: 'eyebrow-badge is-sage' }, 'Technical Stack'),
-          React.createElement('h3', null, 'Technical & Data Tooling'),
+          React.createElement('span', { className: 'eyebrow-badge is-lavender' }, 'Pillar B · Growth'),
+          React.createElement('h3', null, 'Marketing & Lifecycle'),
           React.createElement(
             'div',
             { className: 'skill-pills-wrap' },
-            technical.map((t) => React.createElement('span', { key: t, className: 'skill-pill' }, t))
+            marketing.map((m) => React.createElement('span', { key: m, className: 'skill-pill' }, m))
+          )
+        ),
+        React.createElement(
+          'article',
+          { className: 'editorial-card' },
+          React.createElement('span', { className: 'eyebrow-badge is-sage' }, 'Tools & Learning'),
+          React.createElement('h3', null, 'Analytics & Technical'),
+          React.createElement(
+            'div',
+            { className: 'skill-pills-wrap' },
+            technical.map((t) =>
+              React.createElement(
+                'span',
+                { key: t.label, className: 'skill-pill' + (t.learning ? ' is-learning' : '') },
+                t.label
+              )
+            )
           )
         )
       ),
@@ -1115,7 +1411,7 @@ function ContactFooter({ profile }) {
           React.createElement(
             'p',
             { className: 'contact-subtext' },
-            'Open for early-career opportunities in Strategic Partnerships, Partner Operations, and Operational Analysis (Central Scotland & Hybrid/Remote).'
+            'Open to early-career opportunities in Strategic Partnerships, Marketing Strategy, and Lifecycle Marketing (Stirling, Central Scotland & Hybrid/Remote UK).'
           )
         ),
         React.createElement(
@@ -1164,8 +1460,12 @@ function ContactFooter({ profile }) {
   );
 }
 
-function DetailModal({ modalData, onClose }) {
-  if (!modalData) return null;
+function DetailModal({ project, onClose, selectedEmailId, onSelectEmail }) {
+  if (!project) return null;
+  const modalData = project.modal;
+  const ms = project.marketingStrategy;
+  const td = project.teardown;
+
   return React.createElement(
     'div',
     {
@@ -1194,79 +1494,362 @@ function DetailModal({ modalData, onClose }) {
         )
       ),
       React.createElement('h3', { id: 'modal-heading' }, modalData.title),
+      modalData.notice
+        ? React.createElement('div', { className: 'modal-notice' }, modalData.notice)
+        : null,
       React.createElement('p', { style: { fontSize: '0.96rem', lineHeight: 1.65 } }, modalData.overview),
-      modalData.sections.map((sec) =>
+
+      // Standard modal sections (Track A partnership projects)
+      (modalData.sections || []).map((sec) =>
         React.createElement(
           'div',
           { key: sec.heading, className: 'modal-block' },
           React.createElement('h4', null, sec.heading),
-          React.createElement(
-            'ul',
-            null,
-            sec.bullets.map((b, i) => React.createElement('li', { key: i }, b))
-          )
+          sec.body ? React.createElement('p', null, sec.body) : null,
+          sec.bullets
+            ? React.createElement(
+                'ul',
+                null,
+                sec.bullets.map((b, i) => React.createElement('li', { key: i }, b))
+              )
+            : null
         )
-      )
+      ),
+
+      // Track B1 Marketing Teardown structured view
+      td
+        ? React.createElement(
+            React.Fragment,
+            null,
+            React.createElement(
+              'div',
+              { className: 'modal-block' },
+              React.createElement('h4', null, '1. Audience & Positioning'),
+              React.createElement('p', null, td.audienceAndPositioning)
+            ),
+            React.createElement(
+              'div',
+              { className: 'modal-block' },
+              React.createElement('h4', null, '2. Marketing Concepts Used'),
+              React.createElement(
+                'div',
+                { className: 'concept-chips' },
+                td.conceptsUsed.map((c) => React.createElement('span', { key: c, className: 'concept-chip' }, c))
+              )
+            ),
+            React.createElement(
+              'div',
+              { className: 'modal-block' },
+              React.createElement('h4', null, '3. Channels & Tactics'),
+              React.createElement(
+                'ul',
+                null,
+                td.channelsAndTactics.map((ch, i) => React.createElement('li', { key: i }, ch))
+              )
+            ),
+            React.createElement(
+              'div',
+              { className: 'modal-block' },
+              React.createElement('h4', null, '4. What Works & What Does Not'),
+              React.createElement(
+                'ul',
+                null,
+                React.createElement('li', null, 'Works: ' + td.whatWorks),
+                React.createElement('li', null, 'Does not work: ' + td.whatDoesnt)
+              )
+            ),
+            React.createElement(
+              'div',
+              { className: 'modal-block' },
+              React.createElement('h4', null, '5. What I Would Test'),
+              React.createElement('p', null, td.whatIdTest)
+            )
+          )
+        : null,
+
+      // Track B2 "If I Led Marketing For..." 7-Part Blueprint
+      ms
+        ? React.createElement(
+            React.Fragment,
+            null,
+            React.createElement(
+              'div',
+              { className: 'modal-block' },
+              React.createElement('h4', null, '1. Brand Snapshot & Opportunity'),
+              React.createElement('p', null, ms.brandSnapshotAndOpportunity)
+            ),
+            React.createElement(
+              'div',
+              { className: 'modal-block' },
+              React.createElement('h4', null, '2. Target Personas'),
+              React.createElement(
+                'ul',
+                null,
+                ms.targetPersonas.map((p, i) => React.createElement('li', { key: i }, p))
+              )
+            ),
+            React.createElement(
+              'div',
+              { className: 'modal-block' },
+              React.createElement('h4', null, '3. Positioning & Key Messages'),
+              React.createElement(
+                'ul',
+                null,
+                ms.positioningAndKeyMessages.map((m, i) => React.createElement('li', { key: i }, m))
+              )
+            ),
+            React.createElement(
+              'div',
+              { className: 'modal-block' },
+              React.createElement('h4', null, '4. Campaign Concept, Channel Plan & 90-Day Timeline'),
+              React.createElement('p', { style: { marginBottom: '10px' } }, ms.campaignConcept),
+              React.createElement(
+                'ul',
+                { style: { marginBottom: '12px' } },
+                ms.channelPlan.map((ch, i) => React.createElement('li', { key: i }, ch))
+              ),
+              React.createElement(
+                'div',
+                { className: 'strategy-timeline' },
+                ms.ninetyDayTimeline.map((step) =>
+                  React.createElement(
+                    'div',
+                    { key: step.phase, className: 'timeline-card' },
+                    React.createElement('strong', null, step.phase),
+                    React.createElement('p', null, step.focus)
+                  )
+                )
+              )
+            ),
+            React.createElement(
+              'div',
+              { className: 'modal-block' },
+              React.createElement('h4', null, '5. Email / CRM Sequence (Welcome, Nurture, Re-engagement)'),
+              React.createElement(SampleEmailMockup, {
+                projectId: project.id,
+                emails: ms.emailSequence,
+                activeEmailId: selectedEmailId,
+                onSelectEmail
+              })
+            ),
+            React.createElement(
+              'div',
+              { className: 'modal-block' },
+              React.createElement('h4', null, '6. KPIs & A/B Test Plan'),
+              React.createElement(
+                'div',
+                { className: 'strategy-kpi-grid', style: { marginBottom: '12px' } },
+                ms.kpis.map((k) =>
+                  React.createElement(
+                    'div',
+                    { key: k.metric, className: 'kpi-card' },
+                    React.createElement('strong', null, k.metric),
+                    React.createElement('span', null, k.role)
+                  )
+                )
+              ),
+              React.createElement(
+                'ul',
+                null,
+                ms.abTestPlan.map((test, i) => React.createElement('li', { key: i }, test))
+              )
+            ),
+            React.createElement(
+              'div',
+              { className: 'modal-block' },
+              React.createElement('h4', null, '7. Risks & Assumptions'),
+              React.createElement(
+                'ul',
+                null,
+                ms.risksAndAssumptions.map((r, i) => React.createElement('li', { key: i }, r))
+              )
+            )
+          )
+        : null
     )
   );
 }
 
-// --- 5. Main App Container ---
+// --- 5. Main App Container (All hooks at top level for deterministic rendering) ---
 function App() {
-  const [activeModal, setActiveModal] = React.useState(null);
+  const [menuOpen, setMenuOpen] = React.useState(false);
+  const [activeTrack, setActiveTrack] = React.useState('all');
+  const [activeModalProject, setActiveModalProject] = React.useState(null);
+  const [selectedEmails, setSelectedEmails] = React.useState({});
 
   React.useEffect(() => {
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setActiveModal(null);
+      if (e.key === 'Escape') {
+        setActiveModalProject(null);
+        setMenuOpen(false);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
+
+    const hashId = (window.location.hash || '').replace(/^#\/?/, '');
+    if (hashId) {
+      requestAnimationFrame(() => {
+        const target = document.getElementById(hashId);
+        if (target) target.scrollIntoView({ behavior: 'auto' });
+      });
+    }
+
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
   const handleNavigate = (sectionId) => {
     if (sectionId) {
       window.location.hash = '#' + sectionId;
-      const el = document.getElementById(sectionId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
+      requestAnimationFrame(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      });
     } else {
       window.location.hash = '#/';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
+  const handleExploreTrack = (track, sectionId) => {
+    setActiveTrack(track);
+    handleNavigate(sectionId || 'projects');
+  };
+
+  const handleSelectEmail = (projectId, emailId) => {
+    setSelectedEmails((prev) => ({ ...prev, [projectId]: emailId }));
+  };
+
+  const handleJumpToSpotifyUber = () => {
+    if (activeTrack === 'marketing') {
+      setActiveTrack('all');
+    }
+    handleNavigate('project-ecosystem-integration');
+  };
+
+  const counts = {
+    all: projects.length,
+    partnerships: projects.filter((p) => p.track === 'partnerships').length,
+    marketing: projects.filter((p) => p.track === 'marketing').length
+  };
+
+  const visibleProjects =
+    activeTrack === 'all'
+      ? projects
+      : projects.filter((p) => p.track === activeTrack);
+
+  const partnershipProjects = visibleProjects.filter((p) => p.track === 'partnerships');
+  const marketingProjects = visibleProjects.filter((p) => p.track === 'marketing');
+
   return React.createElement(
     React.Fragment,
     null,
-    React.createElement(Header, { onNavigate: handleNavigate }),
+    React.createElement(Header, {
+      menuOpen,
+      onToggleMenu: setMenuOpen,
+      onNavigate: handleNavigate
+    }),
     React.createElement(
       'main',
       { id: 'main-content', role: 'main' },
       React.createElement(HeroCover, {
         profile: portfolioData.profile,
-        onNavigate: handleNavigate
+        onExploreTrack: handleExploreTrack
       }),
       React.createElement(ExecutiveBio, {
         profile: portfolioData.profile
       }),
       React.createElement(ExpertiseHub, {
         areas: portfolioData.expertiseAreas,
+        onExploreTrack: handleExploreTrack,
         onNavigate: handleNavigate
       }),
       React.createElement(
-        'div',
-        { id: 'projects' },
-        portfolioData.projects.map((proj) =>
-          React.createElement(CaseStudyBand, {
-            key: proj.id,
-            project: proj,
-            onOpenModal: setActiveModal
-          })
-        )
+        'section',
+        { id: 'projects', 'aria-labelledby': 'projects-heading' },
+        React.createElement(ProjectsFilterHeader, {
+          activeTrack,
+          onSelectTrack: setActiveTrack,
+          counts
+        }),
+        partnershipProjects.length > 0
+          ? React.createElement(
+              React.Fragment,
+              null,
+              React.createElement(
+                'div',
+                { className: 'track-subhead-band' },
+                React.createElement(
+                  'div',
+                  { className: 'container track-subhead-inner' },
+                  React.createElement(
+                    'div',
+                    { className: 'track-subhead-title' },
+                    'Track A · ',
+                    React.createElement('em', null, 'Strategic Partnerships')
+                  ),
+                  React.createElement(
+                    'span',
+                    { className: 'track-subhead-note' },
+                    'How two companies combine capabilities to create a better outcome.'
+                  )
+                )
+              ),
+              partnershipProjects.map((proj) =>
+                React.createElement(CaseStudyBand, {
+                  key: proj.id,
+                  project: proj,
+                  onOpenModal: setActiveModalProject,
+                  selectedEmailId: selectedEmails[proj.id] || 'welcome',
+                  onSelectEmail: handleSelectEmail
+                })
+              )
+            )
+          : null,
+        marketingProjects.length > 0
+          ? React.createElement(
+              React.Fragment,
+              null,
+              React.createElement(
+                'div',
+                { className: 'track-subhead-band' },
+                React.createElement(
+                  'div',
+                  { className: 'container track-subhead-inner' },
+                  React.createElement(
+                    'div',
+                    { className: 'track-subhead-title' },
+                    'Track B · ',
+                    React.createElement('em', null, 'Marketing Strategy')
+                  ),
+                  React.createElement(
+                    'span',
+                    { className: 'track-subhead-note' },
+                    'B1 Marketing Teardowns + B2 "If I Led Marketing For..." strategies with live sample emails.'
+                  )
+                )
+              ),
+              marketingProjects.map((proj) =>
+                React.createElement(CaseStudyBand, {
+                  key: proj.id,
+                  project: proj,
+                  onOpenModal: setActiveModalProject,
+                  selectedEmailId: selectedEmails[proj.id] || 'welcome',
+                  onSelectEmail: handleSelectEmail
+                })
+              )
+            )
+          : null
       ),
+      React.createElement(WhereTheyMeetSection, {
+        items: whereTheyMeetItems,
+        onJumpToSpotifyUber: handleJumpToSpotifyUber
+      }),
+      React.createElement(InteractiveBuildsSection, {
+        builds: interactiveBuilds
+      }),
       React.createElement(SkillsAndCertifications, {
-        strategic: portfolioData.skillsStrategic,
+        partnershipsOps: portfolioData.skillsPartnershipsOps,
+        marketing: portfolioData.skillsMarketing,
         technical: portfolioData.skillsTechnical,
         certs: portfolioData.certifications
       })
@@ -1275,8 +1858,10 @@ function App() {
       profile: portfolioData.profile
     }),
     React.createElement(DetailModal, {
-      modalData: activeModal,
-      onClose: () => setActiveModal(null)
+      project: activeModalProject,
+      onClose: () => setActiveModalProject(null),
+      selectedEmailId: activeModalProject ? selectedEmails[activeModalProject.id] || 'welcome' : 'welcome',
+      onSelectEmail: handleSelectEmail
     })
   );
 }
