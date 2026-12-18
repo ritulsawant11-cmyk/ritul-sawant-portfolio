@@ -19,8 +19,6 @@ export interface ProjectData {
   slug: string;
   title: string;
   subtitle: string;
-  logoUrl?: string;
-  logoAlt?: string;
   category: string;
   tag: string;
   statusBadge: string;
@@ -124,8 +122,6 @@ export const portfolioData: PortfolioData = {
       slug: 'partnership-lab',
       title: 'Partnership Lab',
       subtitle: 'Market & Partnership Research',
-      logoUrl: 'public/logos/partnership-lab.png',
-      logoAlt: 'Partnership Lab logo',
       category: 'Web Application',
       tag: 'FOOD · FASHION · SPORTS · FINANCE',
       statusBadge: 'Live Website',
@@ -140,8 +136,6 @@ export const portfolioData: PortfolioData = {
       slug: 'pension-steps',
       title: 'PensionSteps',
       subtitle: 'Workplace Pension Customer Preparation Tool',
-      logoUrl: 'public/logos/pensionsteps.png',
-      logoAlt: 'PensionSteps logo',
       category: 'Web Application',
       tag: 'PENSIONS · CUSTOMER OPERATIONS',
       statusBadge: 'Interactive Website',
@@ -170,15 +164,12 @@ export const portfolioData: PortfolioData = {
       slug: 'marketing-lab',
       title: 'Marketing Lab',
       subtitle: 'Market Research & Campaign Ideas',
-      logoUrl: 'public/logos/marketing-lab.png',
-      logoAlt: 'Marketing Lab logo',
       category: 'Web Application',
       tag: 'FOOD · FASHION · LIFESTYLE · SPORTS',
       statusBadge: 'Live Website',
       featured: false,
-      // EDITABLE PLACEHOLDER COPY — replace this Marketing Lab description whenever you're ready
       summary:
-        'Marketing Lab: research-led marketing case studies and campaign ideas.',
+        'Independent market research and speculative marketing campaign ideas across food, fashion, lifestyle and sports.',
       liveUrl: 'https://marketingportfolio-umber.vercel.app/',
       embedUrl: 'https://marketingportfolio-umber.vercel.app/',
       toolUrl: 'https://marketingportfolio-umber.vercel.app/'

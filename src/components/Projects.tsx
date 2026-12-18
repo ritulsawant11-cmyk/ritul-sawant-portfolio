@@ -44,22 +44,7 @@ export const Projects: React.FC<ProjectsProps> = ({ projects }) => {
                   </span>
                 </div>
 
-                <div className="bento-title-row">
-                  {project.logoUrl && (
-                    <div className="project-logo-badge">
-                      <img
-                        src={project.logoUrl}
-                        alt={project.logoAlt || `${project.title} logo`}
-                        className="project-logo-img"
-                        width={64}
-                        height={64}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                  )}
-                  <h3 className="card-title">{project.title}</h3>
-                </div>
+                <h3 className="card-title">{project.title}</h3>
                 <div className="card-subtitle">{project.subtitle}</div>
 
                 <p className="card-description">{project.summary}</p>

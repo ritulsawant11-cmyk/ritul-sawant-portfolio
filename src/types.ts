@@ -17,8 +17,6 @@ export interface ProjectData {
   slug: string;
   title: string;
   subtitle: string;
-  logoUrl?: string;
-  logoAlt?: string;
   category: string;
   tag: string;
   statusBadge: string;
