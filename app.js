@@ -564,7 +564,11 @@ function AboutBand({ profile }) {
             { className: 'about-meta-strip' },
             React.createElement('span', { className: 'about-role-kicker' }, profile.subtitle),
             React.createElement('span', { className: 'about-location-line' }, profile.shortLocation + ', UK')
-          ),
+          )
+        ),
+        React.createElement(
+          'div',
+          { className: 'about-body-col' },
           React.createElement('p', { className: 'about-summary-text' }, profile.heroParagraph),
           React.createElement(
             'div',
@@ -572,25 +576,6 @@ function AboutBand({ profile }) {
             profile.targetRoles.map((role) =>
               React.createElement('span', { key: role, className: 'about-role-chip' }, role)
             )
-          )
-        ),
-        React.createElement(
-          'div',
-          { className: 'about-right' },
-          React.createElement(
-            'div',
-            { className: 'espresso-dots-pill', 'aria-hidden': 'true' },
-            React.createElement('i', null),
-            React.createElement('i', null),
-            React.createElement('i', null)
-          ),
-          React.createElement(
-            'div',
-            { className: 'about-photo-card' },
-            React.createElement('img', {
-              src: profile.aboutVisualUrl,
-              alt: 'Warm butter yellow and espresso editorial desk still life'
-            })
           )
         )
       )
