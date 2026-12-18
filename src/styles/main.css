@@ -1,23 +1,26 @@
 /* ==========================================================================
    Ritul Sawant — Personal Portfolio
-   Espresso Brown, Butter Yellow & Persimmon Orange Editorial Edition
-   Palette: Espresso Chocolate (#3A2218), Butter Yellow (#F4ED9E),
-            Persimmon Orange (#FF4E08), Warm Cream (#FDF9EC)
+   Deep Plum Burgundy, Botanical Olive Sage & Dusty Rose Editorial Edition
+   Palette: Deep Plum Burgundy (#4B222D), Olive Sage (#B5BC86),
+            Soft Sage Parchment (#E4E5D0), Dusty Rose (#F0CBD4 / #9A3A55),
+            Ivory Parchment (#F5F4EB)
    Typography: Inter (900 Display), Outfit (Headings, Body & Italics),
                Mrs Saint Delafield (Handwritten Script Signature)
    ========================================================================== */
 
 :root {
-  --espresso: #3A2218;
-  --espresso-deep: #2B1810;
-  --espresso-card: #482B1F;
-  --butter: #F4ED9E;
-  --butter-soft: #F9F4C6;
-  --orange: #FF4E08;
-  --orange-hover: #E04204;
-  --cream: #FDF9EC;
-  --cream-muted: rgba(253, 249, 236, 0.78);
-  --espresso-muted: rgba(58, 34, 24, 0.72);
+  --espresso: #4B222D;
+  --espresso-deep: #361720;
+  --espresso-card: #5A2C39;
+  --butter: #E4E5D0;
+  --butter-soft: #EEF0E1;
+  --sage-display: #B5BC86;
+  --blush: #F0CBD4;
+  --orange: #9A3A55;
+  --orange-hover: #822E46;
+  --cream: #F5F4EB;
+  --cream-muted: rgba(245, 244, 235, 0.82);
+  --espresso-muted: rgba(75, 34, 45, 0.76);
 
   --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -107,7 +110,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--orange);
+  outline: 2.5px solid var(--sage-display);
   outline-offset: 3px;
 }
 
@@ -119,17 +122,17 @@ a {
 }
 
 /* ==========================================================================
-   1. Sticky Espresso Navigation Bar
+   1. Sticky Deep Plum Navigation Bar
    ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
   height: var(--header-height);
-  background: rgba(58, 34, 24, 0.92);
+  background: rgba(75, 34, 45, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(244, 237, 158, 0.14);
+  border-bottom: 1px solid rgba(228, 229, 208, 0.16);
   display: flex;
   align-items: center;
 }
@@ -160,7 +163,7 @@ a {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--blush);
   display: inline-block;
 }
 
@@ -215,9 +218,9 @@ a {
 }
 
 .btn-butter:hover {
-  background: var(--orange);
-  color: var(--cream);
-  border-color: var(--orange);
+  background: var(--blush);
+  color: var(--espresso);
+  border-color: var(--blush);
   transform: translateY(-1px);
 }
 
@@ -226,22 +229,22 @@ a {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: var(--orange);
-  color: var(--cream);
+  background: var(--sage-display);
+  color: var(--espresso);
   text-decoration: none;
   font-size: 0.88rem;
   font-weight: 700;
   padding: 12px 24px;
   border-radius: 999px;
-  border: 1.5px solid var(--orange);
+  border: 1.5px solid var(--sage-display);
   transition: all 220ms var(--ease);
   white-space: nowrap;
 }
 
 .btn-orange:hover {
-  background: var(--butter);
+  background: var(--blush);
   color: var(--espresso);
-  border-color: var(--butter);
+  border-color: var(--blush);
   transform: translateY(-1px);
 }
 
@@ -289,7 +292,7 @@ a {
   left: 0;
   right: 0;
   background: var(--espresso-deep);
-  border-bottom: 1px solid rgba(244, 237, 158, 0.18);
+  border-bottom: 1px solid rgba(228, 229, 208, 0.18);
   padding: 16px 24px 24px;
   z-index: 99;
 }
@@ -316,11 +319,11 @@ a {
 }
 
 .mobile-drawer-links a:hover {
-  background: rgba(244, 237, 158, 0.12);
+  background: rgba(228, 229, 208, 0.12);
 }
 
 /* ==========================================================================
-   2. Hero — Espresso Brown + Butter Yellow Kicker + Giant Persimmon Orange Type
+   2. Hero — Deep Plum Burgundy + Blush Rose Kicker + Giant Olive Sage Type
    ========================================================================== */
 .hero-band {
   background: var(--espresso);
@@ -340,7 +343,7 @@ a {
   font-size: clamp(2.2rem, 6.2vw, 5.2rem);
   line-height: 0.92;
   letter-spacing: -0.045em;
-  color: var(--butter);
+  color: var(--blush);
   text-transform: lowercase;
   display: block;
   margin-bottom: -0.08em;
@@ -354,7 +357,7 @@ a {
   font-size: clamp(3.4rem, 11.4vw, 10.2rem);
   line-height: 0.85;
   letter-spacing: -0.055em;
-  color: var(--orange);
+  color: var(--sage-display);
   text-transform: lowercase;
   display: block;
   user-select: none;
@@ -365,13 +368,13 @@ a {
   font-size: clamp(3.4rem, 8.6vw, 7.4rem);
   font-weight: 400;
   line-height: 0.85;
-  color: var(--butter);
+  color: var(--blush);
   position: relative;
   margin-top: clamp(-3.2rem, -6.4vw, -5.4rem);
   margin-left: clamp(0.6rem, 24vw, 22rem);
   transform: rotate(-5deg);
   z-index: 3;
-  text-shadow: 0 4px 18px rgba(43, 24, 16, 0.45);
+  text-shadow: 0 4px 18px rgba(54, 23, 32, 0.5);
   pointer-events: none;
 }
 
@@ -415,8 +418,8 @@ a {
 .tagline-phrase-3 { animation-delay: 320ms; }
 
 .tagline-highlight {
-  background: var(--orange);
-  color: var(--cream);
+  background: var(--blush);
+  color: var(--espresso);
   padding: 0.04em 0.34em 0.08em;
   border-radius: 10px;
   font-weight: 800;
@@ -468,8 +471,8 @@ a {
 }
 
 .social-circle.accent {
-  background: var(--orange);
-  color: var(--cream);
+  background: var(--blush);
+  color: var(--espresso);
 }
 
 .social-circle:hover {
@@ -569,7 +572,7 @@ a {
   border-radius: 38px;
   overflow: hidden;
   background: var(--espresso);
-  box-shadow: 0 22px 50px rgba(58, 34, 24, 0.18);
+  box-shadow: 0 22px 50px rgba(54, 23, 32, 0.2);
 }
 
 .about-photo-card img {
@@ -578,7 +581,7 @@ a {
   object-fit: cover;
 }
 
-/* Signature Overlapping Espresso 3-Dot Pill (Matching Reference Mockup) */
+/* Signature Overlapping Deep Plum 3-Dot Pill */
 .espresso-dots-pill {
   position: absolute;
   left: -26px;
@@ -591,19 +594,19 @@ a {
   background: var(--espresso);
   padding: 13px 22px;
   border-radius: 999px;
-  box-shadow: 0 12px 26px rgba(58, 34, 24, 0.28);
+  box-shadow: 0 12px 26px rgba(54, 23, 32, 0.28);
 }
 
 .espresso-dots-pill i {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--butter);
+  background: var(--blush);
   display: block;
 }
 
 /* ==========================================================================
-   4. Espresso Bento Showcase — Websites & Interactive Projects
+   4. Deep Plum Bento Showcase — Websites & Interactive Projects
    ========================================================================== */
 .work-band {
   background: var(--espresso);
@@ -625,7 +628,7 @@ a {
   font-size: clamp(2.1rem, 4.2vw, 3.3rem);
   line-height: 1;
   letter-spacing: -0.035em;
-  color: var(--butter);
+  color: var(--sage-display);
 }
 
 .work-intro {
@@ -643,7 +646,7 @@ a {
 
 .bento-website-card {
   background: var(--espresso-card);
-  border: 1px solid rgba(244, 237, 158, 0.14);
+  border: 1px solid rgba(228, 229, 208, 0.16);
   border-radius: 28px;
   overflow: hidden;
   display: flex;
@@ -654,7 +657,7 @@ a {
 
 .bento-website-card:hover {
   transform: translateY(-4px);
-  border-color: var(--butter);
+  border-color: var(--sage-display);
 }
 
 .bento-media {
@@ -712,7 +715,7 @@ a {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--espresso);
-  background: var(--butter);
+  background: var(--blush);
   padding: 4px 11px;
   border-radius: 999px;
 }
@@ -798,7 +801,7 @@ a {
 }
 
 .detail-block {
-  border-top: 1px solid rgba(244, 237, 158, 0.2);
+  border-top: 1px solid rgba(228, 229, 208, 0.2);
   padding-top: 18px;
 }
 
@@ -808,7 +811,7 @@ a {
   font-style: italic;
   font-size: 1.12rem;
   line-height: 1.25;
-  color: var(--butter);
+  color: var(--sage-display);
   margin-bottom: 4px;
 }
 
@@ -817,7 +820,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--blush);
   margin-bottom: 10px;
 }
 
@@ -935,7 +938,7 @@ a {
   gap: 32px;
   flex-wrap: wrap;
   padding-bottom: 36px;
-  border-bottom: 1px solid rgba(58, 34, 24, 0.18);
+  border-bottom: 1px solid rgba(75, 34, 45, 0.2);
   margin-bottom: 24px;
 }
 

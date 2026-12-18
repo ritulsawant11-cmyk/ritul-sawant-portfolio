@@ -50,9 +50,10 @@ def run_suite():
     with open(css_path, 'r', encoding='utf-8') as f:
         css = f.read()
 
-    check('#3A2218' in css.upper(), "Espresso brown base background defined (#3A2218)")
-    check('#F4ED9E' in css.upper(), "Warm butter yellow accent defined (#F4ED9E)")
-    check('#FF4E08' in css.upper(), "Persimmon orange display accent defined (#FF4E08)")
+    check('#4B222D' in css.upper(), "Deep plum burgundy base background defined (#4B222D)")
+    check('#E4E5D0' in css.upper(), "Botanical sage parchment surface defined (#E4E5D0)")
+    check('#B5BC86' in css.upper(), "Olive sage display accent defined (#B5BC86)")
+    check('#F0CBD4' in css.upper(), "Dusty blush rose accent defined (#F0CBD4)")
     check(':focus-visible' in css, "Visible keyboard focus states defined (:focus-visible)")
     check('prefers-reduced-motion' in css, "Respects reduced-motion preference query")
     check('.skip-link' in css, "Accessible skip-link styling defined")
@@ -167,7 +168,7 @@ def run_suite():
     with open(index_path, 'r', encoding='utf-8') as f:
         html = f.read()
 
-    check('#3A2218' in html, "index.html theme-color matches espresso brown (#3A2218)")
+    check('#4B222D' in html, "index.html theme-color matches deep plum burgundy (#4B222D)")
     check('Ritul Sawant — Market Research, Partnerships &amp; Client Relations' in html, "index.html <title> matches specification")
     check('Market research, partnership mapping and client relations across food, fashion, sports and finance. Based in Stirling, Scotland.' in html, "index.html meta description matches specification")
     check('Inter:wght' in html, "index.html loads Inter display font")
